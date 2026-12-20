@@ -1,16 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 describe("GA4 analytics helper", () => {
-  const originalWindow = globalThis.window;
-
   afterEach(() => {
     vi.resetModules();
+    vi.unstubAllGlobals();
     delete process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
-    if (originalWindow === undefined) {
-      delete (globalThis as { window?: unknown }).window;
-    } else {
-      globalThis.window = originalWindow;
-    }
   });
 
   it("is a safe no-op when measurement ID or gtag is missing", async () => {
@@ -30,7 +24,7 @@ describe("GA4 analytics helper", () => {
   it("dispatches expected GA4 event payloads when configured", async () => {
     process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID = "G-TEST123456";
     const gtag = vi.fn();
-    (globalThis as { window?: { gtag: typeof gtag } }).window = { gtag };
+    vi.stubGlobal("window", { gtag });
 
     const ga = await import("@/lib/analytics/ga");
     ga.trackPageView("/exam");
