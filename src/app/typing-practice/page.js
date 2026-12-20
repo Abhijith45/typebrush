@@ -5,12 +5,12 @@ export const metadata = {
   title: "Free Typing Practice Online - Paragraphs & Passages | TypeBrush",
   description: "Improve your typing with free untimed exercises. Choose from English paragraphs and passages at Easy, Medium, and Hard difficulty. No account required.",
   alternates: {
-    canonical: "https://typebrush.netlify.app/typing-practice"
+    canonical: "https://typebrush.softics.in/typing-practice"
   },
   openGraph: {
     title: "Free Typing Practice Online - Paragraphs & Passages | TypeBrush",
     description: "Improve your typing with free untimed exercises. Choose from English paragraphs and passages at Easy, Medium, and Hard difficulty.",
-    url: "https://typebrush.netlify.app/typing-practice",
+    url: "https://typebrush.softics.in/typing-practice",
     siteName: "TypeBrush",
     locale: "en_US",
     type: "website"
@@ -57,13 +57,13 @@ export default function TypingPracticeLanding() {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://typebrush.netlify.app"
+        "item": "https://typebrush.softics.in"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Typing Practice",
-        "item": "https://typebrush.netlify.app/typing-practice"
+        "item": "https://typebrush.softics.in/typing-practice"
       }
     ]
   };

@@ -1,8 +1,10 @@
+import { SITE_CONTACT_EMAIL, SITE_URL } from "@/lib/siteConfig";
+
 export const metadata = {
   title: "Privacy Policy | TypeBrush",
-  description: "Read the TypeBrush Privacy Policy. We do not track, collect, or store your typing logs or personal information. All tests run client-side.",
+  description: "Read the TypeBrush Privacy Policy. Typing tests run client-side without mandatory accounts or keystroke logging.",
   alternates: {
-    canonical: "https://typebrush.netlify.app/privacy"
+    canonical: `${SITE_URL}/privacy`
   }
 };
 
@@ -29,14 +31,14 @@ export default function PrivacyPage() {
       <section style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
         <h2 style={{ fontSize: "1.25rem" }}>Analytics & Third-Party Cookies</h2>
         <p style={{ fontSize: "0.95rem", lineHeight: "1.6rem" }}>
-          We do not display targeted tracking ads or integrate aggressive marketing cookies. The site runs statically, utilizing clean web tokens for layout state management.
+          We may use aggregate analytics (such as Google Analytics 4) to understand page visits and feature usage—for example, test starts, completions, and layout selections. We never transmit or log the text you type. No targeted tracking ads are displayed during active typing sessions.
         </p>
       </section>
 
       <section style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
         <h2 style={{ fontSize: "1.25rem" }}>Contact Us</h2>
         <p style={{ fontSize: "0.95rem", lineHeight: "1.6rem" }}>
-          If you have questions regarding this privacy statement, you can consult our public codebase or contact us at contact@typebrush.netlify.app.
+          If you have questions regarding this privacy statement, you can consult our public codebase or contact us at {SITE_CONTACT_EMAIL}.
         </p>
       </section>
     </div>

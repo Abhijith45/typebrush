@@ -5,6 +5,8 @@ import Footer from "@/components/layout/Footer";
 import BottomNav from "@/components/layout/BottomNav";
 import MuiThemeProvider from "@/theme/muiThemeProvider";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
+import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
+import { SITE_NAME, SITE_URL } from "@/lib/siteConfig";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,7 +19,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://typebrush.netlify.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Free Typing Test Online - Check Your WPM & Accuracy | TypeBrush",
     template: "%s"
@@ -45,8 +47,8 @@ export const metadata = {
   openGraph: {
     title: "Free Typing Test Online - Check Your WPM & Accuracy | TypeBrush",
     description: "Test and improve your typing speed for free. Timed tests, targeted Typing Gym drills, and personalized weak-key recommendations. No account needed.",
-    url: "https://typebrush.netlify.app",
-    siteName: "TypeBrush",
+    url: SITE_URL,
+    siteName: SITE_NAME,
     locale: "en_US",
     type: "website"
   },
@@ -85,6 +87,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
+        <GoogleAnalytics />
         <AppRouterCacheProvider>
           <MuiThemeProvider>
             <Header />

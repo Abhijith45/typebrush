@@ -8,7 +8,7 @@
 
 > **TypeBrush** is a lightweight, privacy-focused, browser-based typing platform engineered for checking typing speed (WPM), accuracy, and deliberate practice. No account or login required.
 
-- **Live URL**: [https://typebrush.netlify.app](https://typebrush.netlify.app)
+- **Live URL**: [https://typebrush.softics.in](https://typebrush.softics.in) *(migrating from `typebrush.netlify.app` via `301` redirect)*
 - **Framework**: Next.js 15 (App Router, Static HTML Export) + React 19 + Material UI v6
 
 ---
@@ -28,7 +28,7 @@
 3. **Performance Scorecards & Analytics**
    - Detailed post-test diagnostic breakdown: weak keys, consistency score, and mistake clusters.
    - Shareable graphical scorecards and PDF exports (via `jspdf`).
-   - Local-first client storage: session runs and unlock progressions stored in **IndexedDB** (`typebrush-db`) with synchronous **LocalStorage** fallbacks.
+   - Local-first client storage: session runs and unlock progressions stored in **IndexedDB** (`TypeBrushDB`) with synchronous **LocalStorage** fallbacks.
 
 4. **WPM Calculator**
    - Interactive calculation tool to determine words per minute, gross vs. net speed, and character error tolerances (`/wpm-calculator`).
@@ -91,6 +91,7 @@
 | :--- | :--- | :--- |
 | **Development** | `npm run dev` | Launches local Next.js dev server with Hot Module Replacement |
 | **Lint** | `npm run lint` | Runs ESLint 9 across all JS/JSX files |
+| **Test** | `npm test` | Runs Vitest unit tests (`src/**/__tests__/**/*.test.{ts,js}`) |
 | **Build** | `npm run build` | Compiles and outputs static production build to `out/` |
 | **Start** | `npm run start` | Serves production Next.js build (when not using static export) |
 

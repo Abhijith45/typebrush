@@ -1,3 +1,5 @@
+import { SITE_URL } from "@/lib/siteConfig";
+
 /**
  * Formats normalized typing test result data into shareable title, text, and production URL.
  */
@@ -9,7 +11,7 @@ export function buildShareContent({
   testName = "Typing Test",
   canonicalPath = "/typing-test"
 }) {
-  const BASE_URL = "https://typebrush.netlify.app";
+  const BASE_URL = SITE_URL;
   
   // Ensure path starts with a single slash and is clean
   let cleanPath = canonicalPath || "/typing-test";

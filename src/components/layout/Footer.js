@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Snackbar, Alert } from "@mui/material";
 import FeedbackDialog from "@/components/feedback/FeedbackDialog";
+import { SITE_DOMAIN } from "@/lib/siteConfig";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -308,7 +309,7 @@ export default function Footer() {
           <p style={{ margin: 0 }}>
             Free online typing test &amp; practice |{" "}
             <Link href="/" onClick={(e) => handleLinkClick(e, "/")} style={{ color: "inherit" }}>
-              typebrush.netlify.app
+              {SITE_DOMAIN}
             </Link>
           </p>
         </div>

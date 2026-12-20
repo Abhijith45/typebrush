@@ -9,20 +9,21 @@ This specification documents the frontend, storage, analytics, and styling archi
 TypeBrush utilizes a unified storage layer combining LocalStorage (for lightweight, synchronous global preferences) and IndexedDB (for high-volume historical and progression data).
 
 ### IndexedDB Schema
-Managed via `src/lib/storage/indexedDbService.js`:
-- **Database Name**: `typebrush-db`
-- **Version**: `1`
-- **Stores**:
-  - `practice_history`: Holds all completed session runs.
-    - Key Path: `id` (Auto-incrementing)
-    - Indexes: `timestamp`, `testName`, `wpm`
-  - `gym_progress`: Stores completed programs and level unlocks.
-    - Key Path: `levelKey`
-    - Indexes: `programId`, `status`
-
-### Storage Abstraction Wrapper
-Implemented in `src/lib/storage/storageService.js`:
-- Dispatches state persists to IndexedDB with automatic local storage sync fallbacks if browser indexing permissions are blocked.
+Managed via `src/lib/storage/indexedDbService.js` and `src/lib/storage/storageConstants.js`:
+- **Database Name**: `TypeBrushDB`
+- **Version**: `1` *(V2.0 upgrades cleanly to `version: 2` inside `onupgradeneeded` without dropping V1 records)*
+- **Existing V1 Stores**:
+  - `typing_results` (Key Path: `id`) — completed typing test runs
+  - `gym_sessions` (Key Path: `id`) — Typing Gym session history
+  - `progress_tracking` (Key Path: `programId`) — program progress and unlocks
+  - `weak_key_analysis` (Key Path: `id`, auto-increment) — weak-key diagnostics
+  - `user_achievements` (Key Path: `id`) — unlocked achievements
+  - `scorecards` (Key Path: `id`) — saved scorecard snapshots
+  - `future_ai_cache` (Key Path: `id`) — reserved cache store
+- **Planned V2.0 Stores**: `exam_attempts`, `bigram_stats`
+- **LocalStorage Keys & Fallback (`src/lib/storage/storageService.js`)**:
+  - Preferences: `theme`, `typebrush:typing-goals:v1`, `typebrush:last-timer:v1`, `typebrush:last-mode:v1`
+  - Fallback backups when IndexedDB is unavailable: `typebrush:backup:*`
 
 ---
 
@@ -36,8 +37,7 @@ Implemented in `src/lib/storage/storageService.js`:
 
 ---
 
-## 3. Analytics Tracking Architecture
+## 3. Analytics & Performance Status
 
-- **GA4 Hook**: Route switches trigger automatic page view dispatches.
-- **Clarity Integration**: Hotjar-style heatmaps log click paths to evaluate dashboard interactions.
-- **Performance Thresholds**: Target Largest Contentful Paint (LCP) $\le 1.5$s.
+- **GA4 & Clarity Status**: **Not yet installed** in `src/`. GA4 instrumentation (`exam_test_start`, `exam_test_complete`, `hindi_layout_selected`, `scorecard_pdf_downloaded`, soft-gate intent clicks) is scheduled to ship *before* V2 exam routes alongside the `typebrush.softics.in` domain migration.
+- **Performance Thresholds**: Target Largest Contentful Paint (LCP) $\le 1.5$s; `< 5ms` synchronous keypress handling in exam/Hindi modes.
