@@ -1,5 +1,5 @@
 import Link from "next/link";
-import TypingTest from "@/components/typing/TypingTest";
+import NumberDataEntryTabs from "@/components/typing/NumberDataEntryTabs";
 
 export const metadata = {
   title: "Number Typing Test - Practice Numeric Keypad Speed | TypeBrush",
@@ -29,7 +29,7 @@ export default function NumberTest() {
       </div>
 
       <div>
-        <TypingTest duration={60} mode="number" />
+        <NumberDataEntryTabs duration={60} />
       </div>
 
       <section className="card" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>

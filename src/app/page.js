@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Schema from "@/components/layout/Schema";
+import AppIcon from "@/components/common/AppIcon";
 
 export const metadata = {
   title: "Free Typing Test Online - Check Your WPM & Accuracy | TypeBrush",
@@ -142,11 +143,11 @@ export default function Home() {
 
         <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", justifyContent: "center", marginTop: "0.5rem" }}>
           <Link href="/typing-test" className="cta-button">
-            <span className="material-icons-outlined">play_arrow</span>
+            <AppIcon name="play_arrow" size={18} />
             Start Free Typing Test
           </Link>
           <Link href="/typing-practice" className="secondary-button">
-            <span className="material-icons-outlined">menu_book</span>
+            <AppIcon name="menu_book" size={18} />
             Practice Typing
           </Link>
         </div>
@@ -185,7 +186,7 @@ export default function Home() {
       >
         <div className="card" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", padding: "2rem", gap: "0.5rem" }}>
           <div className="icon-badge icon-badge-emerald" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <span className="material-icons-outlined">speed</span>
+            <AppIcon name="speed" size={20} />
           </div>
           <span style={{ fontSize: "2.5rem", fontWeight: "800", color: "var(--accent-color)", lineHeight: 1, display: "block" }}>
             WPM
@@ -197,7 +198,7 @@ export default function Home() {
 
         <div className="card" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", padding: "2rem", gap: "0.5rem" }}>
           <div className="icon-badge icon-badge-emerald" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <span className="material-icons-outlined">track_changes</span>
+            <AppIcon name="track_changes" size={20} />
           </div>
           <span style={{ fontSize: "2.5rem", fontWeight: "800", color: "var(--accent-color)", lineHeight: 1, display: "block" }}>
             100%
@@ -209,7 +210,7 @@ export default function Home() {
 
         <div className="card" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", padding: "2rem", gap: "0.5rem" }}>
           <div className="icon-badge icon-badge-blue" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <span className="material-icons-outlined">lock</span>
+            <AppIcon name="lock" size={20} />
           </div>
           <span style={{ fontSize: "2.5rem", fontWeight: "800", color: "var(--accent-color)", lineHeight: 1, display: "block" }}>
             Free
@@ -236,7 +237,7 @@ export default function Home() {
         <div className="grid-cards">
           <div className="card" style={{ textAlign: "left", gap: "0.75rem", display: "flex", flexDirection: "column" }}>
             <div className="icon-badge icon-badge-emerald" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <span className="material-icons-outlined">trending_up</span>
+              <AppIcon name="trending_up" size={20} />
             </div>
             <h3 style={{ fontSize: "1.15rem", fontWeight: "600", color: "var(--main-color)", margin: 0 }}>
               Track Your Progress
@@ -248,7 +249,7 @@ export default function Home() {
 
           <div className="card" style={{ textAlign: "left", gap: "0.75rem", display: "flex", flexDirection: "column" }}>
             <div className="icon-badge icon-badge-purple" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <span className="material-icons-outlined">fitness_center</span>
+              <AppIcon name="fitness_center" size={20} />
             </div>
             <h3 style={{ fontSize: "1.15rem", fontWeight: "600", color: "var(--main-color)", margin: 0 }}>
               Targeted Typing Gym
@@ -260,7 +261,7 @@ export default function Home() {
 
           <div className="card" style={{ textAlign: "left", gap: "0.75rem", display: "flex", flexDirection: "column" }}>
             <div className="icon-badge icon-badge-orange" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <span className="material-icons-outlined">military_tech</span>
+              <AppIcon name="military_tech" size={20} />
             </div>
             <h3 style={{ fontSize: "1.15rem", fontWeight: "600", color: "var(--main-color)", margin: 0 }}>
               Exam & Job Ready
@@ -272,7 +273,7 @@ export default function Home() {
 
           <div className="card" style={{ textAlign: "left", gap: "0.75rem", display: "flex", flexDirection: "column" }}>
             <div className="icon-badge icon-badge-teal" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <span className="material-icons-outlined">bolt</span>
+              <AppIcon name="bolt" size={20} />
             </div>
             <h3 style={{ fontSize: "1.15rem", fontWeight: "600", color: "var(--main-color)", margin: 0 }}>
               Instant Results
@@ -299,7 +300,7 @@ export default function Home() {
               The fastest way to check your baseline WPM. Great for a quick warm-up before longer sessions.
             </p>
             <span style={{ fontSize: "0.85rem", color: "var(--accent-color)", fontWeight: "bold", marginTop: "auto", display: "flex", alignItems: "center", gap: "0.2rem" }}>
-              Take Test <span className="material-icons-outlined" style={{ fontSize: "1rem" }}>arrow_forward</span>
+              Take Test <AppIcon name="arrow_forward" size={16} />
             </span>
           </Link>
 
@@ -312,7 +313,7 @@ export default function Home() {
               Tests your consistency and accuracy over a longer stretch. See how well your speed holds up.
             </p>
             <span style={{ fontSize: "0.85rem", color: "var(--accent-color)", fontWeight: "bold", marginTop: "auto", display: "flex", alignItems: "center", gap: "0.2rem" }}>
-              Take Test <span className="material-icons-outlined" style={{ fontSize: "1rem" }}>arrow_forward</span>
+              Take Test <AppIcon name="arrow_forward" size={16} />
             </span>
           </Link>
 
@@ -325,7 +326,7 @@ export default function Home() {
               Build stamina and test your sustained speed. Reveals accuracy issues that shorter tests hide.
             </p>
             <span style={{ fontSize: "0.85rem", color: "var(--accent-color)", fontWeight: "bold", marginTop: "auto", display: "flex", alignItems: "center", gap: "0.2rem" }}>
-              Take Test <span className="material-icons-outlined" style={{ fontSize: "1rem" }}>arrow_forward</span>
+              Take Test <AppIcon name="arrow_forward" size={16} />
             </span>
           </Link>
 
@@ -338,7 +339,7 @@ export default function Home() {
               Standard duration for typing certifications, SSC exams, and data entry job assessments.
             </p>
             <span style={{ fontSize: "0.85rem", color: "var(--accent-color)", fontWeight: "bold", marginTop: "auto", display: "flex", alignItems: "center", gap: "0.2rem" }}>
-              Take Test <span className="material-icons-outlined" style={{ fontSize: "1rem" }}>arrow_forward</span>
+              Take Test <AppIcon name="arrow_forward" size={16} />
             </span>
           </Link>
 
@@ -351,7 +352,7 @@ export default function Home() {
               Practice typing digits and number sequences. Essential for data entry, accounting, and billing roles.
             </p>
             <span style={{ fontSize: "0.85rem", color: "var(--accent-color)", fontWeight: "bold", marginTop: "auto", display: "flex", alignItems: "center", gap: "0.2rem" }}>
-              Take Test <span className="material-icons-outlined" style={{ fontSize: "1rem" }}>arrow_forward</span>
+              Take Test <AppIcon name="arrow_forward" size={16} />
             </span>
           </Link>
         </div>
@@ -372,7 +373,7 @@ export default function Home() {
           Accuracy measures how many of your keystrokes were correct. Most professional tests require 95% or higher accuracy alongside your WPM score. On TypeBrush, both are calculated live as you type.
         </p>
         <Link href="/typing-gym" style={{ color: "var(--accent-color)", fontWeight: "600", fontSize: "0.95rem", display: "inline-flex", alignItems: "center", gap: "0.25rem" }}>
-          Improve your weak keys in the Typing Gym <span className="material-icons-outlined" style={{ fontSize: "1rem" }}>arrow_forward</span>
+          Improve your weak keys in the Typing Gym <AppIcon name="arrow_forward" size={16} />
         </Link>
       </section>
 
@@ -385,7 +386,7 @@ export default function Home() {
           <details className="faq-item" open>
             <summary className="faq-summary">
               <span>What is a good typing speed?</span>
-              <span className="material-icons-outlined faq-icon">expand_more</span>
+              <AppIcon name="expand_more" size={18} className="faq-icon" />
             </summary>
             <div className="faq-answer">
               The average is around 40 WPM. Office professionals typically type 55–75 WPM. For most exams and jobs, 40–60 WPM with 95%+ accuracy is acceptable.
@@ -395,7 +396,7 @@ export default function Home() {
           <details className="faq-item">
             <summary className="faq-summary">
               <span>What is WPM?</span>
-              <span className="material-icons-outlined faq-icon">expand_more</span>
+              <AppIcon name="expand_more" size={18} className="faq-icon" />
             </summary>
             <div className="faq-answer">
               WPM stands for Words Per Minute. In typing tests, one &ldquo;word&rdquo; equals 5 characters. Type 200 correct characters in 1 minute and your WPM is 40.
@@ -405,7 +406,7 @@ export default function Home() {
           <details className="faq-item">
             <summary className="faq-summary">
               <span>Do I need to sign up?</span>
-              <span className="material-icons-outlined faq-icon">expand_more</span>
+              <AppIcon name="expand_more" size={18} className="faq-icon" />
             </summary>
             <div className="faq-answer">
               No. TypeBrush is completely free and works without an account. Your results and history are stored in your browser - nothing is shared with any server.
@@ -415,7 +416,7 @@ export default function Home() {
           <details className="faq-item">
             <summary className="faq-summary">
               <span>How do I improve my typing speed?</span>
-              <span className="material-icons-outlined faq-icon">expand_more</span>
+              <AppIcon name="expand_more" size={18} className="faq-icon" />
             </summary>
             <div className="faq-answer">
               Focus on accuracy first. Keep fingers on the home row (ASDF / JKL;), avoid looking at your hands, and practice 10–15 minutes daily. Use the Typing Gym to target weak keys.
@@ -425,7 +426,7 @@ export default function Home() {
           <details className="faq-item">
             <summary className="faq-summary">
               <span>How is accuracy calculated?</span>
-              <span className="material-icons-outlined faq-icon">expand_more</span>
+              <AppIcon name="expand_more" size={18} className="faq-icon" />
             </summary>
             <div className="faq-answer">
               Accuracy = (Correct Characters ÷ Total Typed) × 100. If you typed 190 correctly out of 200 keystrokes, your accuracy is 95%.
@@ -435,7 +436,7 @@ export default function Home() {
           <details className="faq-item">
             <summary className="faq-summary">
               <span>How often should I practice?</span>
-              <span className="material-icons-outlined faq-icon">expand_more</span>
+              <AppIcon name="expand_more" size={18} className="faq-icon" />
             </summary>
             <div className="faq-answer">
               10–15 minutes daily is more effective than one long session per week. Short, consistent practice builds muscle memory faster and lasts longer.

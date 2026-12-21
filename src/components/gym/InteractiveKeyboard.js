@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import AppIcon from "@/components/common/AppIcon";
 import { QWERTY_ROWS, KEY_FINGER_MAP, FINGER_COLOR_MAP } from "@/lib/gym/gymData";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -124,7 +125,7 @@ export default function InteractiveKeyboard({ onSelectKeyForPractice }) {
                 gap: "0.25rem"
               }}
             >
-              <span className="material-icons-outlined">fitness_center</span>
+              <AppIcon name="fitness_center" size={18} />
               Practice Key &quot;{selectedKey}&quot;
             </Box>
           </Box>

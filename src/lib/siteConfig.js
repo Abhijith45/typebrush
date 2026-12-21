@@ -22,3 +22,15 @@ export const RETAINED_V1_ROUTES = [
   "/privacy",
   "/terms"
 ];
+
+export const V2_EXAM_ROUTES = [
+  "/exam",
+  "/ssc-cgl-typing-test",
+  "/ssc-chsl-typing-test",
+  "/rrb-ntpc-typing-test",
+  "/hindi-typing-test",
+  "/hindi-typing-test/mangal",
+  "/hindi-typing-test/kruti-dev"
+];
+
+export const ALL_INDEXABLE_ROUTES = [...RETAINED_V1_ROUTES, ...V2_EXAM_ROUTES];

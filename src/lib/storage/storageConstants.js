@@ -15,7 +15,7 @@ export const LEGACY_GYM_PROGRESS_KEY = "typebrush:gym-progress:v1";
 
 // IndexedDB Specifications
 export const DB_NAME = "TypeBrushDB";
-export const DB_VERSION = 1;
+export const DB_VERSION = 2;
 
 export const STORES = {
   TYPING_RESULTS: "typing_results",
@@ -24,7 +24,9 @@ export const STORES = {
   WEAK_KEY_ANALYSIS: "weak_key_analysis",
   USER_ACHIEVEMENTS: "user_achievements",
   SCORECARDS: "scorecards",
-  FUTURE_AI_CACHE: "future_ai_cache"
+  FUTURE_AI_CACHE: "future_ai_cache",
+  EXAM_ATTEMPTS: "exam_attempts",
+  BIGRAM_STATS: "bigram_stats"
 };
 
 // LocalStorage fallback keys for IndexedDB stores
@@ -35,5 +37,7 @@ export const FALLBACK_KEYS = {
   [STORES.WEAK_KEY_ANALYSIS]: "typebrush:backup:weak_key_analysis",
   [STORES.USER_ACHIEVEMENTS]: "typebrush:backup:user_achievements",
   [STORES.SCORECARDS]: "typebrush:backup:scorecards",
-  [STORES.FUTURE_AI_CACHE]: "typebrush:backup:future_ai_cache"
+  [STORES.FUTURE_AI_CACHE]: "typebrush:backup:future_ai_cache",
+  [STORES.EXAM_ATTEMPTS]: "typebrush:backup:exam_attempts",
+  [STORES.BIGRAM_STATS]: "typebrush:backup:bigram_stats"
 };

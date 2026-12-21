@@ -44,6 +44,36 @@
  */
 
 /**
+ * @typedef {Object} ExamAttempt
+ * @property {string} id - Unique attempt key
+ * @property {number} timestamp - Epoch timestamp in milliseconds
+ * @property {string} examPreset - Preset ID (e.g. "ssc-chsl-ldc", "ssc-cgl-dest", "rrb-ntpc")
+ * @property {string} language - "en" | "hi"
+ * @property {string} layout - e.g. "qwerty" | "remington-gail" | "inscript" | "kruti-dev"
+ * @property {string} category - "UR" | "OBC_EWS" | "SC_ST"
+ * @property {number} durationSec - Test duration in seconds
+ * @property {number} keyDepressions - Total key depressions typed
+ * @property {number} grossWPM - Gross WPM
+ * @property {number} netWPM - Net WPM
+ * @property {number} fullMistakes - Count of full mistakes (1.0 each)
+ * @property {number} halfMistakes - Count of half mistakes (0.5 each)
+ * @property {number} errorPercent - Error percentage (master passage denominator)
+ * @property {number} backspaceCount - Total backspaces pressed
+ * @property {boolean} backspaceLocked - Whether backspace lock was enabled
+ * @property {boolean} passed - Verdict against speed & category cutoffs
+ */
+
+/**
+ * @typedef {Object} BigramStat
+ * @property {string} pair - Key pair (e.g. "th", "in")
+ * @property {number} attempts - Total occurrences typed
+ * @property {number} errors - Total errors on this pair
+ * @property {number} totalLatencyMs - Cumulative inter-key latency in ms
+ * @property {number} avgLatencyMs - Average inter-key latency in ms
+ * @property {number} updatedAt - Epoch timestamp in milliseconds
+ */
+
+/**
  * @typedef {Object} StorageHealthStatus
  * @property {boolean} indexedDbAvailable - IndexedDB availability
  * @property {boolean} fallbackActive - LocalStorage fallback active state

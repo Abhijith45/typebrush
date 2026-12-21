@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import AppIcon from "@/components/common/AppIcon";
 import { getHistory, clearHistory } from "@/lib/gym/typingHistoryStorage";
 import { analyzeTypingHistory } from "@/lib/gym/analysisEngine";
 import { getGoals, saveGoals } from "@/lib/gym/goalsStorage";
@@ -83,7 +84,7 @@ export default function PersonalizedProfileCard({ onStartRecommendedPractice }) 
           display: "flex",
           flexDirection: "column",
           gap: "1rem",
-          borderLeft: "4px solid var(--accent-color)"
+          border: "1px solid var(--accent-color)"
         }}
       >
         <Box sx={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
@@ -92,7 +93,7 @@ export default function PersonalizedProfileCard({ onStartRecommendedPractice }) 
             className="icon-badge icon-badge-emerald"
             sx={{ width: "36px", height: "36px" }}
           >
-            <span className="material-icons-outlined">insights</span>
+            <AppIcon name="insights" size={20} />
           </Box>
           <Box>
             <Typography component="h3" sx={{ fontSize: "1.25rem", margin: 0, fontWeight: "600" }}>
@@ -115,7 +116,7 @@ export default function PersonalizedProfileCard({ onStartRecommendedPractice }) 
             className="control-btn primary"
             style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}
           >
-            <span className="material-icons-outlined">speed</span>
+            <AppIcon name="speed" size={18} />
             Take a Typing Test
           </Link>
         </Box>
@@ -142,7 +143,7 @@ export default function PersonalizedProfileCard({ onStartRecommendedPractice }) 
               className="icon-badge icon-badge-emerald"
               sx={{ width: "36px", height: "36px" }}
             >
-              <span className="material-icons-outlined">insights</span>
+              <AppIcon name="insights" size={20} />
             </Box>
             <Box>
               <Typography component="h3" sx={{ fontSize: "1.25rem", margin: 0, fontWeight: "600" }}>
@@ -289,7 +290,7 @@ export default function PersonalizedProfileCard({ onStartRecommendedPractice }) 
         display: "flex",
         flexDirection: "column",
         gap: "1.75rem",
-        borderLeft: "4px solid var(--accent-color)",
+        border: "1px solid var(--accent-color)",
         position: "relative"
       }}
     >
@@ -309,7 +310,7 @@ export default function PersonalizedProfileCard({ onStartRecommendedPractice }) 
             className="icon-badge icon-badge-emerald"
             sx={{ width: "40px", height: "40px", fontSize: "1.2rem" }}
           >
-            <span className="material-icons-outlined">insights</span>
+            <AppIcon name="insights" size={20} />
           </Box>
           <Box>
             <Typography component="h3" sx={{ fontSize: "1.35rem", margin: 0, fontWeight: "600" }}>
@@ -329,9 +330,7 @@ export default function PersonalizedProfileCard({ onStartRecommendedPractice }) 
             className="control-btn"
             sx={{ fontSize: "0.8rem", padding: "0.4rem 0.85rem", display: "inline-flex", alignItems: "center", gap: "0.25rem" }}
           >
-            <span className="material-icons-outlined" style={{ fontSize: "0.95rem" }}>
-              flag
-            </span>
+            <AppIcon name="flag" size={15} />
             Set Goal
           </Box>
           <Box
@@ -442,7 +441,7 @@ export default function PersonalizedProfileCard({ onStartRecommendedPractice }) 
               display: "block"
             }}
           >
-            {progress.isGoalReached ? "🎯 Target Reached!" : `${progress.wpmGap} WPM remaining`}
+            {progress.isGoalReached ? "Target reached" : `${progress.wpmGap} WPM remaining`}
           </Typography>
         </Box>
 
@@ -559,7 +558,7 @@ export default function PersonalizedProfileCard({ onStartRecommendedPractice }) 
                 gap: "0.25rem"
               }}
             >
-              <span className="material-icons-outlined">play_arrow</span>
+              <AppIcon name="play_arrow" size={18} />
               Practice My Mistakes
             </Box>
           )}

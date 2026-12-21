@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import AppIcon from "@/components/common/AppIcon";
 import { generateScorecard } from "@/lib/scorecard/generateScorecard";
 import Dialog from "@mui/material/Dialog";
 import Box from "@mui/material/Box";
@@ -144,7 +145,7 @@ export default function ScorecardDialog({ isOpen, onClose, resultData }) {
           }}
           aria-label="Close dialog"
         >
-          <span className="material-icons-outlined">close</span>
+          <AppIcon name="close" size={20} />
         </IconButton>
       </Box>
 
@@ -211,14 +212,12 @@ export default function ScorecardDialog({ isOpen, onClose, resultData }) {
           >
             {isGenerating ? (
               <>
-                <span className="material-icons-outlined" style={{ animation: "spin 1s linear infinite" }}>
-                  sync
-                </span>
+                <AppIcon name="sync" size={18} style={{ animation: "spin 1s linear infinite" }} />
                 Preparing Scorecard...
               </>
             ) : (
               <>
-                <span className="material-icons-outlined">file_download</span>
+                <AppIcon name="file_download" size={18} />
                 Download PDF Report
               </>
             )}

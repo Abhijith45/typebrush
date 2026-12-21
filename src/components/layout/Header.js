@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ThemeToggle from "./ThemeToggle";
+import AppIcon from "@/components/common/AppIcon";
 import Box from "@mui/material/Box";
 
 function NavLink({ href, children }) {
@@ -101,7 +102,7 @@ export default function Header() {
                 justifyContent: "center"
               }}
             >
-              <span className="material-icons-outlined">keyboard</span>
+              <AppIcon name="keyboard" size={20} />
             </Box>
             <span>
               Type<span className="highlight-emerald">Brush</span>
@@ -114,12 +115,14 @@ export default function Header() {
           className="desktop-nav"
           sx={{
             display: "flex",
-            gap: "2rem",
+            gap: "1.5rem",
             alignItems: "center"
           }}
         >
           <NavLink href="/">Home</NavLink>
           <NavLink href="/typing-test">Typing Test</NavLink>
+          <NavLink href="/exam">Exams</NavLink>
+          <NavLink href="/hindi-typing-test">Hindi</NavLink>
           <NavLink href="/typing-gym">Typing Gym</NavLink>
           <NavLink href="/typing-practice">Practice</NavLink>
         </Box>

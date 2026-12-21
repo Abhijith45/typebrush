@@ -11,6 +11,7 @@ import { getPassage, getCurrentTime } from "@/lib/typing/typingUtils";
 import { useDeviceCapability } from "@/hooks/useDeviceCapability";
 import DesktopRequiredDialog from "@/components/common/DesktopRequiredDialog";
 import Box from "@mui/material/Box";
+import AppIcon from "@/components/common/AppIcon";
 import Typography from "@mui/material/Typography";
 
 export default function TypingTest({ duration = 60, mode = "standard", isPractice = false, customPassage = null, onTestComplete = null }) {
@@ -366,14 +367,12 @@ export default function TypingTest({ duration = 60, mode = "standard", isPractic
 
         {testState === "IDLE" && (
           <Box className="start-overlay">
-            <span className="material-icons-outlined" style={{ fontSize: "2.5rem", color: "var(--accent-color)" }}>
-              play_circle_outline
-            </span>
+            <AppIcon name="play_circle_outline" size={40} style={{ color: "var(--accent-color)" }} />
             <Typography component="span" className="start-overlay-title" sx={{ fontWeight: "600" }}>
               Ready to test your skills?
             </Typography>
             <button onClick={startTest} className="cta-button" style={{ padding: "0.6rem 1.75rem" }}>
-              <span className="material-icons-outlined">play_arrow</span>
+              <AppIcon name="play_arrow" size={18} />
               {isPractice ? "Start Practice" : "Start Test"}
             </button>
           </Box>
@@ -389,7 +388,7 @@ export default function TypingTest({ duration = 60, mode = "standard", isPractic
             aria-label="Reset typing test"
             sx={{ display: "inline-flex", alignItems: "center", gap: "0.25rem" }}
           >
-            <span className="material-icons-outlined">restart_alt</span>
+            <AppIcon name="restart_alt" size={18} />
             Reset
           </Box>
           <Box
@@ -399,7 +398,7 @@ export default function TypingTest({ duration = 60, mode = "standard", isPractic
             aria-label="Finish typing test"
             sx={{ display: "inline-flex", alignItems: "center", gap: "0.25rem" }}
           >
-            <span className="material-icons-outlined">done</span>
+            <AppIcon name="done" size={18} />
             Finish
           </Box>
         </Box>

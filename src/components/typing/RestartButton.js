@@ -1,3 +1,5 @@
+import AppIcon from "@/components/common/AppIcon";
+
 export default function RestartButton({ onRestart }) {
   return (
     <button
@@ -6,7 +8,7 @@ export default function RestartButton({ onRestart }) {
       style={{ fontSize: "0.95rem", display: "inline-flex", alignItems: "center", gap: "0.4rem" }}
       aria-label="Start another typing test"
     >
-      <span className="material-icons-outlined">refresh</span>
+      <AppIcon name="refresh" size={18} />
       New Test
     </button>
   );

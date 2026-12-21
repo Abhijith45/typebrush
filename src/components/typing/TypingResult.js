@@ -10,6 +10,7 @@ import { buildShareContent } from "@/lib/sharing/buildShareContent";
 import { saveResult, getHistory } from "@/lib/gym/typingHistoryStorage";
 import { analyzeTypingHistory } from "@/lib/gym/analysisEngine";
 import Box from "@mui/material/Box";
+import AppIcon from "@/components/common/AppIcon";
 import Typography from "@mui/material/Typography";
 import Snackbar from "@mui/material/Snackbar";
 import Alert from "@mui/material/Alert";
@@ -274,12 +275,7 @@ export default function TypingResult({
             alignItems: "center"
           }}
         >
-          <span
-            className="material-icons-outlined"
-            style={{ fontSize: "2rem", color: "var(--accent-color)", marginBottom: "0.25rem" }}
-          >
-            speed
-          </span>
+          <AppIcon name="speed" size={30} style={{ color: "var(--accent-color)", marginBottom: "0.25rem" }} />
           <span style={{ fontSize: "0.85rem", textTransform: "uppercase", color: "var(--sub-color)", fontWeight: "600" }}>
             Speed
           </span>
@@ -297,12 +293,7 @@ export default function TypingResult({
             cursor: "help"
           }}
         >
-          <span
-            className="material-icons-outlined"
-            style={{ fontSize: "2rem", color: "var(--accent-color)", marginBottom: "0.25rem" }}
-          >
-            track_changes
-          </span>
+          <AppIcon name="track_changes" size={30} style={{ color: "var(--accent-color)", marginBottom: "0.25rem" }} />
           <span style={{ fontSize: "0.85rem", textTransform: "uppercase", color: "var(--sub-color)", fontWeight: "600" }}>
             Accuracy (Net)
           </span>
@@ -318,12 +309,7 @@ export default function TypingResult({
             cursor: "help"
           }}
         >
-          <span
-            className="material-icons-outlined"
-            style={{ fontSize: "2rem", color: "var(--accent-color)", marginBottom: "0.25rem" }}
-          >
-            fact_check
-          </span>
+          <AppIcon name="fact_check" size={30} style={{ color: "var(--accent-color)", marginBottom: "0.25rem" }} />
           <span style={{ fontSize: "0.85rem", textTransform: "uppercase", color: "var(--sub-color)", fontWeight: "600" }}>
             Raw Accuracy
           </span>
@@ -379,9 +365,7 @@ export default function TypingResult({
               <Box sx={{ display: "flex", flexDirection: "column", gap: "0.5rem", marginTop: "0.25rem" }}>
                 {achievements.map((ach, idx) => (
                   <Box key={idx} sx={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                    <span className="material-icons-outlined" style={{ fontSize: "1.1rem", color: ach.color }}>
-                      {ach.icon}
-                    </span>
+                      <AppIcon name={ach.icon} size={18} style={{ color: ach.color }} />
                     <div style={{ fontSize: "0.8rem", color: "var(--main-color)" }}>
                       <strong>{ach.title}</strong> - {ach.desc}
                     </div>
@@ -442,9 +426,7 @@ export default function TypingResult({
             </Box>
           ) : (
             <Box sx={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-              <span className="material-icons-outlined" style={{ fontSize: "2rem", color: "#10b981" }}>
-                check_circle
-              </span>
+                <AppIcon name="check_circle" size={30} style={{ color: "#10b981" }} />
               <Box>
                 <Typography component="strong" sx={{ display: "block", color: "var(--main-color)", fontSize: "1rem" }}>
                   Perfect Execution!
@@ -502,7 +484,7 @@ export default function TypingResult({
         <Box className="result-card result-breakdown-grid">
           <Box>
             <Typography component="p" sx={{ color: "var(--sub-color)", fontSize: "0.9rem", display: "flex", alignItems: "center", gap: "0.3rem", margin: 0 }}>
-              <span className="material-icons-outlined" style={{ fontSize: "1.1rem", color: "var(--accent-color)" }}>keyboard</span>
+              <AppIcon name="keyboard" size={18} style={{ color: "var(--accent-color)" }} />
               Total Keystrokes
             </Typography>
             <Typography component="p" sx={{ fontSize: "1.15rem", fontWeight: "bold", color: "var(--main-color)", margin: 0 }}>
@@ -512,7 +494,7 @@ export default function TypingResult({
 
           <Box>
             <Typography component="p" sx={{ color: "var(--sub-color)", fontSize: "0.9rem", display: "flex", alignItems: "center", gap: "0.3rem", margin: 0 }}>
-              <span className="material-icons-outlined" style={{ fontSize: "1.1rem", color: "var(--accent-color)" }}>check_circle</span>
+              <AppIcon name="check_circle" size={18} style={{ color: "var(--accent-color)" }} />
               Correct Keystrokes
             </Typography>
             <Typography component="p" sx={{ fontSize: "1.15rem", fontWeight: "bold", color: "var(--main-color)", margin: 0 }}>
@@ -522,7 +504,7 @@ export default function TypingResult({
 
           <Box>
             <Typography component="p" sx={{ color: "var(--sub-color)", fontSize: "0.9rem", display: "flex", alignItems: "center", gap: "0.3rem", margin: 0 }}>
-              <span className="material-icons-outlined" style={{ fontSize: "1.1rem", color: "#ef4444" }}>error</span>
+              <AppIcon name="error" size={18} style={{ color: "#ef4444" }} />
               Incorrect Keystrokes
             </Typography>
             <Typography component="p" sx={{ fontSize: "1.15rem", fontWeight: "bold", color: "#ef4444", margin: 0 }}>
@@ -532,7 +514,7 @@ export default function TypingResult({
 
           <Box>
             <Typography component="p" sx={{ color: "var(--sub-color)", fontSize: "0.9rem", display: "flex", alignItems: "center", gap: "0.3rem", margin: 0 }}>
-              <span className="material-icons-outlined" style={{ fontSize: "1.1rem", color: "var(--accent-color)" }}>backspace</span>
+              <AppIcon name="backspace" size={18} style={{ color: "var(--accent-color)" }} />
               Backspaces Used
             </Typography>
             <Typography component="p" sx={{ fontSize: "1.15rem", fontWeight: "bold", color: "var(--main-color)", margin: 0 }}>
@@ -542,7 +524,7 @@ export default function TypingResult({
 
           <Box>
             <Typography component="p" sx={{ color: "var(--sub-color)", fontSize: "0.9rem", display: "flex", alignItems: "center", gap: "0.3rem", margin: 0 }}>
-              <span className="material-icons-outlined" style={{ fontSize: "1.1rem", color: "var(--accent-color)" }}>build</span>
+              <AppIcon name="build" size={18} style={{ color: "var(--accent-color)" }} />
               Corrected Errors
             </Typography>
             <Typography component="p" sx={{ fontSize: "1.15rem", fontWeight: "bold", color: "var(--main-color)", margin: 0 }}>
@@ -552,7 +534,7 @@ export default function TypingResult({
 
           <Box>
             <Typography component="p" sx={{ color: "var(--sub-color)", fontSize: "0.9rem", display: "flex", alignItems: "center", gap: "0.3rem", margin: 0 }}>
-              <span className="material-icons-outlined" style={{ fontSize: "1.1rem", color: "#f59e0b" }}>warning</span>
+              <AppIcon name="warning" size={18} style={{ color: "#f59e0b" }} />
               Uncorrected Errors
             </Typography>
             <Typography component="p" sx={{ fontSize: "1.15rem", fontWeight: "bold", color: "#f59e0b", margin: 0 }}>
@@ -562,7 +544,7 @@ export default function TypingResult({
 
           <Box>
             <Typography component="p" sx={{ color: "var(--sub-color)", fontSize: "0.9rem", display: "flex", alignItems: "center", gap: "0.3rem", margin: 0 }}>
-              <span className="material-icons-outlined" style={{ fontSize: "1.1rem", color: "var(--accent-color)" }}>text_fields</span>
+              <AppIcon name="text_fields" size={18} style={{ color: "var(--accent-color)" }} />
               Characters Typed
             </Typography>
             <Typography component="p" sx={{ fontSize: "1.15rem", fontWeight: "bold", color: "var(--main-color)", margin: 0 }}>
@@ -572,7 +554,7 @@ export default function TypingResult({
 
           <Box>
             <Typography component="p" sx={{ color: "var(--sub-color)", fontSize: "0.9rem", display: "flex", alignItems: "center", gap: "0.3rem", margin: 0 }}>
-              <span className="material-icons-outlined" style={{ fontSize: "1.1rem", color: "var(--accent-color)" }}>task_alt</span>
+              <AppIcon name="task_alt" size={18} style={{ color: "var(--accent-color)" }} />
               Correct Characters
             </Typography>
             <Typography component="p" sx={{ fontSize: "1.15rem", fontWeight: "bold", color: "var(--main-color)", margin: 0 }}>
@@ -582,7 +564,7 @@ export default function TypingResult({
 
           <Box>
             <Typography component="p" sx={{ color: "var(--sub-color)", fontSize: "0.9rem", display: "flex", alignItems: "center", gap: "0.3rem", margin: 0 }}>
-              <span className="material-icons-outlined" style={{ fontSize: "1.1rem", color: "#ef4444" }}>cancel</span>
+              <AppIcon name="cancel" size={18} style={{ color: "#ef4444" }} />
               Incorrect Characters
             </Typography>
             <Typography component="p" sx={{ fontSize: "1.15rem", fontWeight: "bold", color: "#ef4444", margin: 0 }}>
@@ -592,7 +574,7 @@ export default function TypingResult({
 
           <Box>
             <Typography component="p" sx={{ color: "var(--sub-color)", fontSize: "0.9rem", display: "flex", alignItems: "center", gap: "0.3rem", margin: 0 }}>
-              <span className="material-icons-outlined" style={{ fontSize: "1.1rem", color: "var(--accent-color)" }}>description</span>
+              <AppIcon name="description" size={18} style={{ color: "var(--accent-color)" }} />
               Words Typed
             </Typography>
             <Typography component="p" sx={{ fontSize: "1.15rem", fontWeight: "bold", color: "var(--main-color)", margin: 0 }}>
@@ -602,7 +584,7 @@ export default function TypingResult({
 
           <Box>
             <Typography component="p" sx={{ color: "var(--sub-color)", fontSize: "0.9rem", display: "flex", alignItems: "center", gap: "0.3rem", margin: 0 }}>
-              <span className="material-icons-outlined" style={{ fontSize: "1.1rem", color: "var(--accent-color)" }}>timer</span>
+              <AppIcon name="timer" size={18} style={{ color: "var(--accent-color)" }} />
               Time Elapsed
             </Typography>
             <Typography component="p" sx={{ fontSize: "1.15rem", fontWeight: "bold", color: "var(--main-color)", margin: 0 }}>
@@ -620,7 +602,7 @@ export default function TypingResult({
         <Box className="result-card result-breakdown-grid">
           <Box title="Typing rhythm regularity index based on mistake penalty values.">
             <Typography component="p" sx={{ color: "var(--sub-color)", fontSize: "0.9rem", display: "flex", alignItems: "center", gap: "0.3rem", margin: 0 }}>
-              <span className="material-icons-outlined" style={{ fontSize: "1.1rem", color: "var(--accent-color)" }}>bar_chart</span>
+              <AppIcon name="bar_chart" size={18} style={{ color: "var(--accent-color)" }} />
               Consistency Score
             </Typography>
             <Typography component="p" sx={{ fontSize: "1.15rem", fontWeight: "bold", color: "var(--accent-color)", margin: 0 }}>
@@ -630,7 +612,7 @@ export default function TypingResult({
 
           <Box title="Percentage of key presses directly resulting in correct characters of output text.">
             <Typography component="p" sx={{ color: "var(--sub-color)", fontSize: "0.9rem", display: "flex", alignItems: "center", gap: "0.3rem", margin: 0 }}>
-              <span className="material-icons-outlined" style={{ fontSize: "1.1rem", color: "var(--accent-color)" }}>electric_bolt</span>
+              <AppIcon name="electric_bolt" size={18} style={{ color: "var(--accent-color)" }} />
               Typing Efficiency
             </Typography>
             <Typography component="p" sx={{ fontSize: "1.15rem", fontWeight: "bold", color: "var(--main-color)", margin: 0 }}>
@@ -640,7 +622,7 @@ export default function TypingResult({
 
           <Box title="Keystrokes dedicated to correcting errors relative to total input volume.">
             <Typography component="p" sx={{ color: "var(--sub-color)", fontSize: "0.9rem", display: "flex", alignItems: "center", gap: "0.3rem", margin: 0 }}>
-              <span className="material-icons-outlined" style={{ fontSize: "1.1rem", color: "var(--accent-color)" }}>construction</span>
+              <AppIcon name="construction" size={18} style={{ color: "var(--accent-color)" }} />
               Correction Rate
             </Typography>
             <Typography component="p" sx={{ fontSize: "1.15rem", fontWeight: "bold", color: "var(--main-color)", margin: 0 }}>
@@ -650,7 +632,7 @@ export default function TypingResult({
 
           <Box title="Keystroke mistakes relative to total input volume.">
             <Typography component="p" sx={{ color: "var(--sub-color)", fontSize: "0.9rem", display: "flex", alignItems: "center", gap: "0.3rem", margin: 0 }}>
-              <span className="material-icons-outlined" style={{ fontSize: "1.1rem", color: "#ef4444" }}>analytics</span>
+              <AppIcon name="analytics" size={18} style={{ color: "#ef4444" }} />
               Error Rate
             </Typography>
             <Typography component="p" sx={{ fontSize: "1.15rem", fontWeight: "bold", color: "#ef4444", margin: 0 }}>
@@ -660,7 +642,7 @@ export default function TypingResult({
 
           <Box title="Difficulty rating determined based on text layout patterns.">
             <Typography component="p" sx={{ color: "var(--sub-color)", fontSize: "0.9rem", display: "flex", alignItems: "center", gap: "0.3rem", margin: 0 }}>
-              <span className="material-icons-outlined" style={{ fontSize: "1.1rem", color: "var(--accent-color)" }}>class</span>
+              <AppIcon name="class" size={18} style={{ color: "var(--accent-color)" }} />
               Session Difficulty
             </Typography>
             <Typography component="p" sx={{ fontSize: "1.15rem", fontWeight: "bold", color: "var(--main-color)", margin: 0 }}>
@@ -692,7 +674,7 @@ export default function TypingResult({
           }}
           aria-label="Download typing test scorecard"
         >
-          <span className="material-icons-outlined">file_download</span>
+          <AppIcon name="file_download" size={18} />
           Download Scorecard
         </Box>
 
@@ -708,7 +690,7 @@ export default function TypingResult({
           }}
           aria-label="Share typing test result"
         >
-          <span className="material-icons-outlined">share</span>
+          <AppIcon name="share" size={18} />
           Share Result
         </Box>
 
@@ -724,7 +706,7 @@ export default function TypingResult({
           }}
           aria-label="Submit user feedback"
         >
-          <span className="material-icons-outlined">chat</span>
+          <AppIcon name="chat" size={18} />
           Feedback
         </Box>
 
@@ -777,7 +759,7 @@ export default function TypingResult({
             className="control-btn primary"
             style={{ fontSize: "0.9rem", padding: "0.6rem 1.4rem", display: "inline-flex", alignItems: "center", gap: "0.25rem" }}
           >
-            <span className="material-icons-outlined">fitness_center</span>
+            <AppIcon name="fitness_center" size={18} />
             Practice My Mistakes
           </Link>
         </Box>

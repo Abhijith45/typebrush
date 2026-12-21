@@ -58,7 +58,7 @@ export async function generateScorecard({
   doc.roundedRect(12, 12, pageWidth - 24, pageHeight - 24, 6, 6, "S");
 
   // Inner Emerald Border
-  doc.setDrawColor(5, 150, 105); // #059669 Emerald Accent
+  doc.setDrawColor(174, 74, 43); // #AE4A2B Terracotta Accent
   doc.setLineWidth(0.5);
   doc.roundedRect(15, 15, pageWidth - 30, pageHeight - 30, 4, 4, "S");
 
@@ -68,7 +68,7 @@ export async function generateScorecard({
   doc.setTextColor(15, 23, 42); // #0f172a
   doc.text("Type", 105, 32, { align: "right" });
   
-  doc.setTextColor(5, 150, 105); // #059669
+  doc.setTextColor(174, 74, 43); // #059669
   doc.text("Brush", 105, 32, { align: "left" });
 
   doc.setFont("helvetica", "normal");
@@ -77,14 +77,14 @@ export async function generateScorecard({
   doc.text(SITE_DOMAIN, 105, 38, { align: "center" });
 
   // Document Title Banner
-  doc.setFillColor(236, 253, 245); // #ecfdf5 (mint soft bg)
+  doc.setFillColor(245, 229, 223); // #F5E5DF soft terracotta bg
   doc.setDrawColor(167, 243, 208); // #a7f3d0
   doc.setLineWidth(0.3);
   doc.roundedRect(40, 46, 130, 14, 7, 7, "FD");
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(11);
-  doc.setTextColor(5, 150, 105);
+  doc.setTextColor(174, 74, 43);
   doc.text("TYPING TEST SCORECARD", 105, 54, { align: "center" });
 
   // Recipient Section
@@ -115,7 +115,7 @@ export async function generateScorecard({
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(28);
-  doc.setTextColor(5, 150, 105);
+  doc.setTextColor(174, 74, 43);
   doc.text(`${wpm}`, 67.5, 126, { align: "center" });
 
   doc.setFont("helvetica", "bold");
@@ -192,7 +192,7 @@ export async function generateScorecard({
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(10);
-  doc.setTextColor(5, 150, 105);
+  doc.setTextColor(174, 74, 43);
   doc.text(SITE_URL, 105, 269, { align: "center" });
 
   // Save PDF file

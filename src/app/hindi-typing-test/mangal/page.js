@@ -1,0 +1,72 @@
+import HindiExamWorkspace from "@/components/hindi/HindiExamWorkspace";
+import ExamRouteGuide from "@/components/exam/ExamRouteGuide";
+import { SITE_NAME, SITE_URL } from "@/lib/siteConfig";
+
+export const metadata = {
+  title: "Hindi Typing Test Mangal Remington Gail & Inscript Online | TypeBrush",
+  description:
+    "Free Mangal Unicode Hindi typing test online supporting Remington Gail (pre-base short-i matra reordering) and Inscript layouts with visual keyboard guide and Full/Half mistake evaluation.",
+  alternates: {
+    canonical: `${SITE_URL}/hindi-typing-test/mangal`
+  },
+  openGraph: {
+    title: "Mangal Hindi Typing Test (Remington Gail & Inscript) | TypeBrush",
+    description:
+      "Practice SSC, CPCT, and High Court Hindi typing in Mangal Remington Gail or Inscript directly in your browser.",
+    url: `${SITE_URL}/hindi-typing-test/mangal`,
+    siteName: SITE_NAME,
+    locale: "hi_IN",
+    type: "website"
+  }
+};
+
+const CUTOFF_ROWS = [
+  { track: "SSC CHSL (Hindi Remington Gail)", duration: "10 min", target: "30 WPM (1,500 KD)", cutoff: "UR 7% | Reserved 10%" },
+  { track: "CPCT / High Court (Mangal)", duration: "10–15 min", target: "25–30 WPM", cutoff: "Per official notification" }
+];
+
+const FAQS = [
+  {
+    question: "Does TypeBrush reorder Remington Gail short-i matra (ि) automatically?",
+    answer:
+      "Yes. Pressing f before a consonant (for example, f + d) automatically places ि after the consonant in Unicode Devanagari (कि), including across halant-linked conjunct clusters (f + D + ; → क्यि)."
+  },
+  {
+    question: "How do I type conjuncts and Alt-code symbols in the browser?",
+    answer:
+      "Use the Quick Insert bar directly above the typing area to insert द्य, द्ध, क्र, ट्र, श्र, क्ष, त्र, ज्ञ, ः, ँ, ॅ, and other special glyphs that browsers or operating systems intercept."
+  },
+  {
+    question: "Can I switch between Remington Gail and Inscript?",
+    answer:
+      "Yes. Use the layout toggle right above the workspace. The visual keyboard guide updates live and dynamically switches when you hold Shift."
+  }
+];
+
+export default function MangalHindiTypingPage() {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
+      <div>
+        <h1 style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>
+          Mangal Hindi Typing Test (Remington Gail &amp; Inscript)
+        </h1>
+        <p style={{ color: "var(--text-color)", opacity: 0.85, lineHeight: 1.65 }}>
+          Practice Mangal Unicode Hindi typing for SSC, CPCT, CAPF, and High Court exams right in
+          your browser, complete with Remington Gail matra reordering, quick-insert conjuncts, and
+          a live Shift-aware visual keyboard guide.
+        </p>
+      </div>
+
+      <HindiExamWorkspace presetId="ssc-chsl-ldc" defaultLayout="remington-gail" />
+
+      <ExamRouteGuide
+        currentPath="/hindi-typing-test/mangal"
+        breadcrumbName="Mangal Hindi Typing Test"
+        rulesTitle="Mangal Remington Gail & Inscript Guide"
+        rulesIntro="Keep your OS keyboard set to English (US) QWERTY while typing. Toggle the visual keyboard on for learning, or off for strict exam simulation."
+        cutoffRows={CUTOFF_ROWS}
+        faqs={FAQS}
+      />
+    </div>
+  );
+}

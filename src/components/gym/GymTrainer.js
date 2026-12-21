@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import TypingTest from "@/components/typing/TypingTest";
+import AppIcon from "@/components/common/AppIcon";
 import { savePracticeSession } from "@/lib/gym/practiceHistoryStorage";
 import {
   WEAK_KEYS_WORDS,
@@ -175,9 +176,7 @@ export default function GymTrainer({ initialKeyToPractice = null }) {
         >
           <Box>
             <span className="hero-pill" style={{ marginBottom: "0.5rem" }}>
-              <span className="material-icons-outlined" style={{ fontSize: "1rem" }}>
-                fitness_center
-              </span>
+              <AppIcon name="fitness_center" size={16} />
               Typing Gym Session ({difficulty.toUpperCase()})
             </span>
             <Typography component="h2" sx={{ fontSize: "1.75rem", margin: 0, fontWeight: "700" }}>
@@ -192,7 +191,7 @@ export default function GymTrainer({ initialKeyToPractice = null }) {
             className="control-btn"
             sx={{ fontSize: "0.85rem", display: "inline-flex", alignItems: "center", gap: "0.25rem" }}
           >
-            <span className="material-icons-outlined">arrow_back</span>
+            <AppIcon name="arrow_back" size={18} />
             Change Gym Drill
           </Box>
         </Box>
@@ -239,7 +238,7 @@ export default function GymTrainer({ initialKeyToPractice = null }) {
                       className="icon-badge icon-badge-emerald"
                       sx={{ width: "32px", height: "32px", fontSize: "1rem" }}
                     >
-                      <span className="material-icons-outlined">{cat.icon}</span>
+                      <AppIcon name={cat.icon} size={20} />
                     </Box>
                     <Typography component="h3" sx={{ fontSize: "1.1rem", margin: 0, fontWeight: "600" }}>
                       {cat.label}
@@ -261,9 +260,7 @@ export default function GymTrainer({ initialKeyToPractice = null }) {
                   }}
                 >
                   <span>Configure</span>
-                  <span className="material-icons-outlined" style={{ fontSize: "1rem" }}>
-                    arrow_forward
-                  </span>
+                  <AppIcon name="arrow_forward" size={16} />
                 </Box>
               </Box>
             );
@@ -543,7 +540,7 @@ export default function GymTrainer({ initialKeyToPractice = null }) {
               gap: "0.5rem"
             }}
           >
-            <span className="material-icons-outlined">play_arrow</span>
+            <AppIcon name="play_arrow" size={18} />
             Start Training Session
           </Box>
         </Box>

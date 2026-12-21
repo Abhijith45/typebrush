@@ -2,9 +2,10 @@
 
 import { useState, useEffect } from "react";
 import { storageService } from "@/lib/storage/storageService";
+import AppIcon from "@/components/common/AppIcon";
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState("light");
+  const [theme, setTheme] = useState("dark");
 
   useEffect(() => {
     // Safely check theme on mount via storageService
@@ -41,9 +42,9 @@ export default function ThemeToggle() {
       className="theme-toggle-btn"
     >
       {theme === "light" ? (
-        <span className="material-icons-outlined">dark_mode</span>
+        <AppIcon name="dark_mode" size={20} />
       ) : (
-        <span className="material-icons-outlined">light_mode</span>
+        <AppIcon name="light_mode" size={20} />
       )}
     </button>
   );

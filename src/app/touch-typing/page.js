@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AppIcon from "@/components/common/AppIcon";
 import Schema from "@/components/layout/Schema";
 
 export const metadata = {
@@ -76,7 +77,7 @@ export default function TouchTypingLanding() {
       {/* Hero Section */}
       <section style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: "1rem" }}>
         <span className="hero-pill">
-          <span className="material-icons-outlined" style={{ fontSize: "1rem" }}>school</span>
+          <AppIcon name="school" size={16} />
           Complete Touch Typing Manual
         </span>
         <h1 style={{ fontSize: "2.5rem", fontWeight: "800", letterSpacing: "-0.02em", lineHeight: "1.2" }}>
@@ -116,7 +117,7 @@ export default function TouchTypingLanding() {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: "1rem", marginTop: "0.5rem" }}>
           <div className="card" style={{ padding: "1.25rem" }}>
             <h3 style={{ color: "var(--accent-color)", display: "flex", alignItems: "center", gap: "0.4rem", fontSize: "1.1rem" }}>
-              <span className="material-icons-outlined">arrow_back</span>
+              <AppIcon name="arrow_back" size={18} />
               Left Hand Resting Map
             </h3>
             <ul style={{ paddingLeft: "1.2rem", marginTop: "0.5rem", display: "flex", flexDirection: "column", gap: "0.3rem", fontSize: "0.9rem", lineHeight: "1.4rem" }}>
@@ -129,7 +130,7 @@ export default function TouchTypingLanding() {
 
           <div className="card" style={{ padding: "1.25rem" }}>
             <h3 style={{ color: "var(--accent-color)", display: "flex", alignItems: "center", gap: "0.4rem", fontSize: "1.1rem" }}>
-              <span className="material-icons-outlined">arrow_forward</span>
+              <AppIcon name="arrow_forward" size={18} />
               Right Hand Resting Map
             </h3>
             <ul style={{ paddingLeft: "1.2rem", marginTop: "0.5rem", display: "flex", flexDirection: "column", gap: "0.3rem", fontSize: "0.9rem", lineHeight: "1.4rem" }}>

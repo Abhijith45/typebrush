@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import AppIcon from "@/components/common/AppIcon";
 import Dialog from "@mui/material/Dialog";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -144,7 +145,7 @@ export default function ShareDialog({ isOpen, onClose, shareContent }) {
           }}
           aria-label="Close dialog"
         >
-          <span className="material-icons-outlined">close</span>
+          <AppIcon name="close" size={20} />
         </IconButton>
       </Box>
 
@@ -201,7 +202,7 @@ export default function ShareDialog({ isOpen, onClose, shareContent }) {
               gap: "0.4rem"
             }}
           >
-            <span className="material-icons-outlined" style={{ fontSize: "1.1rem" }}>chat</span>
+            <AppIcon name="chat" size={18} />
             WhatsApp
           </a>
           <a
@@ -219,7 +220,7 @@ export default function ShareDialog({ isOpen, onClose, shareContent }) {
               gap: "0.4rem"
             }}
           >
-            <span className="material-icons-outlined" style={{ fontSize: "1.1rem" }}>flutter_dash</span>
+            <AppIcon name="flutter_dash" size={18} />
             X (Twitter)
           </a>
           <a
@@ -237,7 +238,7 @@ export default function ShareDialog({ isOpen, onClose, shareContent }) {
               gap: "0.4rem"
             }}
           >
-            <span className="material-icons-outlined" style={{ fontSize: "1.1rem" }}>business</span>
+            <AppIcon name="business" size={18} />
             LinkedIn
           </a>
           <a
@@ -255,7 +256,7 @@ export default function ShareDialog({ isOpen, onClose, shareContent }) {
               gap: "0.4rem"
             }}
           >
-            <span className="material-icons-outlined" style={{ fontSize: "1.1rem" }}>public</span>
+            <AppIcon name="public" size={18} />
             Facebook
           </a>
           <button
@@ -270,7 +271,7 @@ export default function ShareDialog({ isOpen, onClose, shareContent }) {
               gap: "0.4rem"
             }}
           >
-            <span className="material-icons-outlined" style={{ fontSize: "1.1rem" }}>link</span>
+            <AppIcon name="link" size={18} />
             {copied ? "Copied!" : "Copy Link"}
           </button>
           {supportsNativeShare && (
@@ -286,7 +287,7 @@ export default function ShareDialog({ isOpen, onClose, shareContent }) {
                 gap: "0.4rem"
               }}
             >
-              <span className="material-icons-outlined" style={{ fontSize: "1.1rem" }}>more_horiz</span>
+              <AppIcon name="more_horiz" size={18} />
               More Options
             </button>
           )}
@@ -308,7 +309,7 @@ export default function ShareDialog({ isOpen, onClose, shareContent }) {
           className="control-btn primary"
           style={{ padding: "0.65rem 1.25rem", display: "inline-flex", alignItems: "center", gap: "0.4rem" }}
         >
-          <span className="material-icons-outlined">{copied ? "check" : "content_copy"}</span>
+          <AppIcon name={copied ? "check" : "content_copy"} size={18} />
           {copied ? "Copied Summary!" : "Copy Result"}
         </button>
 

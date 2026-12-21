@@ -6,65 +6,63 @@ export const darkTheme = createTheme({
   palette: {
     mode: "dark",
     primary: {
-      main: "#10b981",
-      contrastText: "#0b1120"
+      main: "#D97855", // Warm Terracotta (63.5% sat, 6.05:1 contrast with #131209)
+      light: "#E28D6E",
+      contrastText: "#131209"
     },
     background: {
-      default: "#0b1120",
-      paper: "#151e32"
+      default: "#131209",
+      paper: "#1F1F1F"
     },
     text: {
-      primary: "#f8fafc",
-      secondary: "#94a3b8",
-      disabled: "#64748b"
+      primary: "#F5F2EC",
+      secondary: "#B5AEA2", // 6.79:1 on #272727
+      disabled: "#8A8377"
     },
-    divider: "#1e293b"
+    divider: "#313131"
   },
   typography: {
     fontFamily: [
+      "var(--font-geist-sans)",
       "var(--font-sans)",
-      "-apple-system",
-      "BlinkMacSystemFont",
-      '"Segoe UI"',
-      "Roboto",
-      "Helvetica",
-      "Arial",
       "sans-serif"
     ].join(","),
     h1: {
       fontSize: "3rem",
-      fontWeight: 800,
+      fontWeight: 600,
       letterSpacing: "-0.03em",
-      lineHeight: 1.15,
-      color: "#f8fafc"
+      lineHeight: 1,
+      color: "#F5F2EC"
     },
     h2: {
-      fontSize: "1.75rem",
-      fontWeight: 700,
+      fontSize: "1.875rem",
+      fontWeight: 600,
       letterSpacing: "-0.02em",
-      color: "#f8fafc"
+      lineHeight: 1.2,
+      color: "#F5F2EC"
     },
     h3: {
-      fontSize: "1.15rem",
+      fontSize: "1.25rem",
       fontWeight: 600,
-      color: "#f8fafc"
+      lineHeight: 1.4,
+      color: "#F5F2EC"
     },
     body1: {
       fontSize: "1rem",
-      lineHeight: 1.6,
-      color: "#94a3b8"
+      lineHeight: 1.5,
+      color: "#F5F2EC"
     }
   },
   shape: {
-    borderRadius: 16
+    borderRadius: 12
   },
   components: {
     MuiCssBaseline: {
       styleOverrides: {
         body: {
-          backgroundColor: "#0b1120",
-          color: "#94a3b8",
-          transition: "background-color 0.3s ease, color 0.3s ease"
+          backgroundColor: "#131209",
+          color: "#F5F2EC",
+          transition: "background-color 300ms cubic-bezier(0.22, 1, 0.36, 1), color 300ms cubic-bezier(0.22, 1, 0.36, 1)"
         }
       }
     },
@@ -73,17 +71,17 @@ export const darkTheme = createTheme({
         root: {
           textTransform: "none",
           fontWeight: 600,
-          borderRadius: 9999,
-          padding: "0.8rem 2rem",
-          transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)"
+          borderRadius: 8,
+          padding: "8px 12px",
+          transition: "background-color 300ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms cubic-bezier(0.22, 1, 0.36, 1), color 300ms cubic-bezier(0.22, 1, 0.36, 1), transform 300ms cubic-bezier(0.22, 1, 0.36, 1)"
         }
       }
     },
     MuiCard: {
       styleOverrides: {
         root: {
-          backgroundColor: "#151e32",
-          border: "1px solid #1e293b",
+          backgroundColor: "#1F1F1F",
+          border: "1px solid #313131",
           borderRadius: 16,
           boxShadow: "none"
         }

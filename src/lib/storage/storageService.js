@@ -34,43 +34,35 @@ async function dbGetAll(storeName) {
   }
 }
 
+function upsertFallbackRecord(storeName, data) {
+  const fallbackKey = FALLBACK_KEYS[storeName];
+  const current = localStorageService.getItem(fallbackKey, []);
+
+  let matchKey = "id";
+  if (storeName === STORES.PROGRESS_TRACKING) matchKey = "programId";
+  else if (storeName === STORES.BIGRAM_STATS) matchKey = "pair";
+
+  const idx = current.findIndex((item) => item && item[matchKey] === data[matchKey]);
+  if (idx > -1) current[idx] = data;
+  else current.push(data);
+
+  localStorageService.setItem(fallbackKey, current);
+}
+
 /**
  * Internal helper to save a record into active store.
  */
 async function dbPut(storeName, data) {
   const isOk = await storageHealth.checkLiveness();
   if (!isOk) {
-    const fallbackKey = FALLBACK_KEYS[storeName];
-    const current = localStorageService.getItem(fallbackKey, []);
-    
-    if (storeName === STORES.PROGRESS_TRACKING) {
-      const idx = current.findIndex(item => item.programId === data.programId);
-      if (idx > -1) current[idx] = data;
-      else current.push(data);
-    } else {
-      const idx = current.findIndex(item => item.id === data.id);
-      if (idx > -1) current[idx] = data;
-      else current.push(data);
-    }
-    localStorageService.setItem(fallbackKey, current);
+    upsertFallbackRecord(storeName, data);
     return;
   }
   try {
     await indexedDbService.put(storeName, data);
   } catch (err) {
     console.warn(`IndexedDB write failed for ${storeName}, saving to fallback:`, err);
-    const fallbackKey = FALLBACK_KEYS[storeName];
-    const current = localStorageService.getItem(fallbackKey, []);
-    if (storeName === STORES.PROGRESS_TRACKING) {
-      const idx = current.findIndex(item => item.programId === data.programId);
-      if (idx > -1) current[idx] = data;
-      else current.push(data);
-    } else {
-      const idx = current.findIndex(item => item.id === data.id);
-      if (idx > -1) current[idx] = data;
-      else current.push(data);
-    }
-    localStorageService.setItem(fallbackKey, current);
+    upsertFallbackRecord(storeName, data);
   }
 }
 
@@ -109,9 +101,7 @@ export const storageService = {
     await storageMigration.run(dbPut);
   },
 
-  // =========================================================
-  // STORE: TYPING RESULTS
-  // =========================================================
+          // Typing results store
   async saveTypingResult(result) {
     const id = result.id || `test-${result.timestamp || Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
     await dbPut(STORES.TYPING_RESULTS, { ...result, id });
@@ -128,9 +118,7 @@ export const storageService = {
     await dbClear(STORES.TYPING_RESULTS);
   },
 
-  // =========================================================
-  // STORE: GYM SESSIONS
-  // =========================================================
+          // Gym sessions store
   async saveGymSession(session) {
     const id = session.id || `prac-${session.timestamp || Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
     await dbPut(STORES.GYM_SESSIONS, { ...session, id });
@@ -145,9 +133,7 @@ export const storageService = {
     await dbClear(STORES.GYM_SESSIONS);
   },
 
-  // =========================================================
-  // STORE: PROGRESS TRACKING
-  // =========================================================
+          // Progress tracking store
   async saveGymProgress(programId, levelNumber) {
     await dbPut(STORES.PROGRESS_TRACKING, { programId, level: levelNumber });
   },
@@ -161,9 +147,69 @@ export const storageService = {
     return progressMap;
   },
 
-  // =========================================================
-  // STORE: LIGHTWEIGHT PREFERENCES (LOCALSTORAGE)
-  // =========================================================
+          // Exam attempts store (V2)
+  async saveExamAttempt(attempt) {
+    const timestamp = attempt.timestamp || Date.now();
+    const id = attempt.id || `exam-${timestamp}-${Math.random().toString(36).slice(2, 9)}`;
+    const record = { ...attempt, id, timestamp };
+    await dbPut(STORES.EXAM_ATTEMPTS, record);
+    return id;
+  },
+
+  /**
+   * @param {{ examPreset?: string | null }} [options]
+   */
+  async getExamAttempts({ examPreset = null } = {}) {
+    const attempts = await dbGetAll(STORES.EXAM_ATTEMPTS);
+    const filtered = examPreset
+      ? attempts.filter((item) => item && item.examPreset === examPreset)
+      : attempts;
+    // Sort chronological ascending
+    return filtered.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+  },
+
+  async clearExamAttempts() {
+    await dbClear(STORES.EXAM_ATTEMPTS);
+  },
+
+          // Bigram stats store (V2)
+  async upsertBigramStat({ pair, latencyMs = 0, isError = false }) {
+    if (!pair) return null;
+    const allStats = await dbGetAll(STORES.BIGRAM_STATS);
+    const existing = allStats.find((item) => item && item.pair === pair) || {
+      pair,
+      attempts: 0,
+      errors: 0,
+      totalLatencyMs: 0,
+      avgLatencyMs: 0,
+      updatedAt: 0
+    };
+
+    const attempts = (existing.attempts || 0) + 1;
+    const errors = (existing.errors || 0) + (isError ? 1 : 0);
+    const totalLatencyMs = (existing.totalLatencyMs || 0) + Math.max(0, latencyMs);
+    const updated = {
+      pair,
+      attempts,
+      errors,
+      totalLatencyMs,
+      avgLatencyMs: Math.round(totalLatencyMs / attempts),
+      updatedAt: Date.now()
+    };
+
+    await dbPut(STORES.BIGRAM_STATS, updated);
+    return updated;
+  },
+
+  async getBigramStats() {
+    return await dbGetAll(STORES.BIGRAM_STATS);
+  },
+
+  async clearBigramStats() {
+    await dbClear(STORES.BIGRAM_STATS);
+  },
+
+          // Lightweight LocalStorage preferences
   saveGoals(goals) {
     localStorageService.setItem(GOALS_KEY, goals);
   },
@@ -177,7 +223,7 @@ export const storageService = {
   },
 
   getTheme() {
-    return localStorageService.getItem(THEME_KEY, "light");
+    return localStorageService.getItem(THEME_KEY, "dark");
   },
 
   saveLastTimer(seconds) {
@@ -196,9 +242,7 @@ export const storageService = {
     return localStorageService.getItem(LAST_MODE_KEY, "time");
   },
 
-  // =========================================================
-  // EXPORT / IMPORT FOUNDATION
-  // =========================================================
+          // Backup export / import
   /**
    * Export all user data as a JSON string (for backups).
    */
@@ -207,6 +251,8 @@ export const storageService = {
       const typingResults = await dbGetAll(STORES.TYPING_RESULTS);
       const gymSessions = await dbGetAll(STORES.GYM_SESSIONS);
       const progressRecords = await dbGetAll(STORES.PROGRESS_TRACKING);
+      const examAttempts = await dbGetAll(STORES.EXAM_ATTEMPTS);
+      const bigramStats = await dbGetAll(STORES.BIGRAM_STATS);
       
       const goals = this.getGoals();
       const theme = this.getTheme();
@@ -214,12 +260,14 @@ export const storageService = {
       const lastMode = this.getLastMode();
 
       const backupObj = {
-        version: 1,
+        version: 2,
         exportedAt: Date.now(),
         data: {
           typingResults,
           gymSessions,
           progressRecords,
+          examAttempts,
+          bigramStats,
           preferences: {
             goals,
             theme,
@@ -242,11 +290,18 @@ export const storageService = {
     if (!jsonString) return false;
     try {
       const parsed = JSON.parse(jsonString);
-      if (!parsed || parsed.version !== 1 || !parsed.data) {
+      if (!parsed || (parsed.version !== 1 && parsed.version !== 2) || !parsed.data) {
         throw new Error("Invalid backup data format.");
       }
 
-      const { typingResults, gymSessions, progressRecords, preferences } = parsed.data;
+      const {
+        typingResults,
+        gymSessions,
+        progressRecords,
+        examAttempts,
+        bigramStats,
+        preferences
+      } = parsed.data;
 
       // 1. Restore Preferences
       if (preferences) {
@@ -282,6 +337,26 @@ export const storageService = {
         for (const item of progressRecords) {
           if (item && item.programId) {
             await dbPut(STORES.PROGRESS_TRACKING, item);
+          }
+        }
+      }
+
+      // 5. Restore exam attempts (V2)
+      if (Array.isArray(examAttempts)) {
+        await dbClear(STORES.EXAM_ATTEMPTS);
+        for (const item of examAttempts) {
+          if (item && item.id) {
+            await dbPut(STORES.EXAM_ATTEMPTS, item);
+          }
+        }
+      }
+
+      // 6. Restore bigram stats (V2)
+      if (Array.isArray(bigramStats)) {
+        await dbClear(STORES.BIGRAM_STATS);
+        for (const item of bigramStats) {
+          if (item && item.pair) {
+            await dbPut(STORES.BIGRAM_STATS, item);
           }
         }
       }

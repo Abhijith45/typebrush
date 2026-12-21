@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import AppIcon from "@/components/common/AppIcon";
 
 export default function ErrorBoundary({ error, reset }) {
   useEffect(() => {
@@ -36,9 +37,7 @@ export default function ErrorBoundary({ error, reset }) {
           marginBottom: "0.5rem",
         }}
       >
-        <span className="material-icons-outlined" style={{ fontSize: "32px" }}>
-          error_outline
-        </span>
+        <AppIcon name="error_outline" size={32} />
       </div>
 
       <h1 style={{ fontSize: "2rem", fontWeight: 700, margin: 0 }}>

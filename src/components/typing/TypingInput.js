@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useId } from "react";
 
 export default function TypingInput({
   value,
@@ -11,6 +11,8 @@ export default function TypingInput({
   onFocus,
   onBlur
 }) {
+  const inputId = useId();
+
   useEffect(() => {
     if (inputRef.current && !isDisabled) {
       inputRef.current.focus();
@@ -19,6 +21,8 @@ export default function TypingInput({
 
   return (
     <textarea
+      id={inputId}
+      name="typingInput"
       ref={inputRef}
       value={value}
       onChange={onChange}

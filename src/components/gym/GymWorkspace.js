@@ -13,6 +13,9 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { useDeviceCapability } from "@/hooks/useDeviceCapability";
 import DesktopRequiredDialog from "@/components/common/DesktopRequiredDialog";
+import ExamReadinessWidget from "@/components/exam/ExamReadinessWidget";
+import BigramHeatmap from "@/components/gym/BigramHeatmap";
+import AppIcon from "@/components/common/AppIcon";
 
 export default function GymWorkspace() {
   const searchParams = useSearchParams();
@@ -208,9 +211,7 @@ export default function GymWorkspace() {
     router.push("/typing-gym", { scroll: false });
   };
 
-  // =========================================================
-  // VIEW: ACTIVE DRILL SESSION SCREEN
-  // =========================================================
+  // Active drill session view
   if (sessionState === "PRACTICING" && activeWorkout) {
     const displayLevel = selectedLevel.level;
     const estDuration = activeWorkout.duration ? `${activeWorkout.duration}s` : "2 Minutes";
@@ -233,7 +234,7 @@ export default function GymWorkspace() {
         >
           <Box>
             <span className="hero-pill" style={{ marginBottom: "0.25rem" }}>
-              <span className="material-icons-outlined" style={{ fontSize: "0.9rem" }}>fitness_center</span>
+              <AppIcon name="fitness_center" size={15} />
               Active Exercise Session
             </span>
             <Typography component="h2" sx={{ fontSize: "1.5rem", fontWeight: "700", color: "var(--main-color)", margin: 0 }}>
@@ -272,9 +273,7 @@ export default function GymWorkspace() {
     );
   }
 
-  // =========================================================
-  // VIEW: CUSTOM GYM COMPLETION SCREEN
-  // =========================================================
+  // Custom gym completion view
   if (sessionState === "COMPLETED" && completedStats) {
     const isLevel3 = selectedLevel?.level === 3;
     const nextStepTitle = isLevel3
@@ -446,7 +445,7 @@ export default function GymWorkspace() {
         </Box>
 
         {/* Improvement Insights */}
-        <Box className="result-card" sx={{ borderLeft: "4px solid var(--accent-color)" }}>
+        <Box className="result-card" sx={{ border: "1px solid var(--accent-color)" }}>
           <Typography component="h4" sx={{ fontSize: "1rem", fontWeight: "600", margin: "0 0 0.5rem 0", color: "var(--main-color)" }}>
             Improvement Insights
           </Typography>
@@ -491,7 +490,7 @@ export default function GymWorkspace() {
               className="control-btn primary"
               style={{ padding: "0.6rem 1.5rem", display: "inline-flex", alignItems: "center", gap: "0.25rem" }}
             >
-              <span className="material-icons-outlined">play_arrow</span>
+              <AppIcon name="play_arrow" size={18} />
               {isLevel3 ? "Back to Gym" : "Continue Training"}
             </button>
           </Box>
@@ -500,9 +499,7 @@ export default function GymWorkspace() {
     );
   }
 
-  // =========================================================
-  // VIEW: PERSONALIZED MODE RECOMMENDATION LANDING SCREEN
-  // =========================================================
+  // Personalized mode recommendation view
   if (isPersonalizedModeActive) {
     const weakKeys = recommendation.weakKeys;
 
@@ -532,7 +529,7 @@ export default function GymWorkspace() {
             maxWidth: "680px",
             width: "100%",
             margin: "0 auto",
-            borderLeft: "4px solid var(--accent-color)",
+            border: "1px solid var(--accent-color)",
             padding: "2rem",
             display: "flex",
             flexDirection: "column",
@@ -544,7 +541,7 @@ export default function GymWorkspace() {
               className="icon-badge icon-badge-emerald"
               sx={{ width: "42px", height: "42px", fontSize: "1.25rem" }}
             >
-              <span className="material-icons-outlined">insights</span>
+              <AppIcon name="insights" size={20} />
             </Box>
             <Box>
               <Typography
@@ -645,7 +642,7 @@ export default function GymWorkspace() {
                 gap: "0.3rem"
               }}
             >
-              <span className="material-icons-outlined">play_arrow</span>
+              <AppIcon name="play_arrow" size={18} />
               Start Recovery Session
             </button>
           </Box>
@@ -654,9 +651,7 @@ export default function GymWorkspace() {
     );
   }
 
-  // =========================================================
-  // VIEW: GUIDED TRAINING MODE LANDING SCREEN (CURRICULUM)
-  // =========================================================
+  // Guided training mode curriculum view
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: "2rem" }} id="gym-guided-landing">
       {/* Dynamic Context Header */}
@@ -806,19 +801,13 @@ export default function GymWorkspace() {
 
                           {/* Lock / Status Icon */}
                           {status === "COMPLETED" && (
-                            <span className="material-icons-outlined" style={{ fontSize: "1.1rem", color: "var(--accent-color)" }}>
-                              check_circle
-                            </span>
+                            <AppIcon name="check_circle" size={18} style={{ color: "var(--accent-color)" }} />
                           )}
                           {status === "IN_PROGRESS" && (
-                            <span className="material-icons-outlined" style={{ fontSize: "1.1rem", color: "var(--accent-color)" }}>
-                              play_circle
-                            </span>
+                            <AppIcon name="play_circle" size={18} style={{ color: "var(--accent-color)" }} />
                           )}
                           {status === "LOCKED" && (
-                            <span className="material-icons-outlined" style={{ fontSize: "1.1rem", color: "var(--sub-color)" }}>
-                              lock
-                            </span>
+                            <AppIcon name="lock" size={18} style={{ color: "var(--sub-color)" }} />
                           )}
                         </Box>
                         <Typography component="p" sx={{ fontSize: "0.8rem", color: "var(--sub-color)", margin: 0, lineHeight: "1.2rem" }}>
@@ -846,7 +835,7 @@ export default function GymWorkspace() {
                         {status === "IN_PROGRESS" && "Start Practice"}
                         {status === "LOCKED" && (
                           <>
-                            <span className="material-icons-outlined" style={{ fontSize: "0.95rem" }}>lock</span>
+                            <AppIcon name="lock" size={15} />
                             Locked
                           </>
                         )}
@@ -858,6 +847,12 @@ export default function GymWorkspace() {
             </Box>
           );
         })}
+      </Box>
+
+      {/* Typing Gym v2: Exam Readiness & Bigram Heatmap */}
+      <Box sx={{ display: "flex", flexDirection: "column", gap: "1.25rem", mt: "1rem" }}>
+        <ExamReadinessWidget />
+        <BigramHeatmap />
       </Box>
 
       <DesktopRequiredDialog

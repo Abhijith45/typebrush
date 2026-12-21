@@ -38,6 +38,14 @@ export default function TenMinuteTest() {
           Most government and professional typing exams - including SSC CHSL, court clerkships, banking data entry, and state recruitment tests - require 10 minutes of continuous, accurate typing. Regular practice at this duration trains your brain and fingers to maintain concentration and correct posture throughout the full session.
         </p>
         <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", fontSize: "0.9rem", borderTop: "1px solid var(--sub-alt-color)", paddingTop: "1rem" }}>
+          <span>Try exam simulators:</span>
+          <Link href="/exam" style={{ color: "var(--accent-color)", textDecoration: "underline" }}>Exam Hub</Link>
+          <Link href="/ssc-chsl-typing-test" style={{ color: "var(--accent-color)", textDecoration: "underline" }}>SSC CHSL Test</Link>
+          <Link href="/ssc-cgl-typing-test" style={{ color: "var(--accent-color)", textDecoration: "underline" }}>SSC CGL DEST</Link>
+          <Link href="/rrb-ntpc-typing-test" style={{ color: "var(--accent-color)", textDecoration: "underline" }}>RRB NTPC Test</Link>
+          <Link href="/hindi-typing-test" style={{ color: "var(--accent-color)", textDecoration: "underline" }}>Hindi Typing</Link>
+        </div>
+        <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", fontSize: "0.9rem" }}>
           <span>Try other tests:</span>
           <Link href="/typing-test/5-minute" style={{ color: "var(--accent-color)", textDecoration: "underline" }}>5-Minute Test</Link>
           <Link href="/typing-test/number" style={{ color: "var(--accent-color)", textDecoration: "underline" }}>Numbers Test</Link>

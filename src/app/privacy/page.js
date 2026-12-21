@@ -31,7 +31,7 @@ export default function PrivacyPage() {
       <section style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
         <h2 style={{ fontSize: "1.25rem" }}>Analytics & Third-Party Cookies</h2>
         <p style={{ fontSize: "0.95rem", lineHeight: "1.6rem" }}>
-          We may use aggregate analytics (such as Google Analytics 4) to understand page visits and feature usage—for example, test starts, completions, and layout selections. We never transmit or log the text you type. No targeted tracking ads are displayed during active typing sessions.
+          We may use aggregate analytics (such as Google Analytics 4) to understand page visits and feature usage (for example, test starts, completions, and layout selections). We never transmit or log the text you type. No targeted tracking ads are displayed during active typing sessions.
         </p>
       </section>
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import InteractiveKeyboard from "@/components/gym/InteractiveKeyboard";
 import GymWorkspace from "@/components/gym/GymWorkspace";
+import AppIcon from "@/components/common/AppIcon";
 import Schema from "@/components/layout/Schema";
 
 export const metadata = {
@@ -58,7 +59,7 @@ export default function TypingGymPage() {
       {/* Hero Section */}
       <section style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: "1.25rem", paddingTop: "1rem" }}>
         <span className="hero-pill">
-          <span className="material-icons-outlined" style={{ fontSize: "1rem" }}>fitness_center</span>
+          <AppIcon name="fitness_center" size={16} />
           Targeted Keyboard Training
         </span>
 

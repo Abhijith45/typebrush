@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Snackbar, Alert } from "@mui/material";
 import FeedbackDialog from "@/components/feedback/FeedbackDialog";
 import { SITE_DOMAIN } from "@/lib/siteConfig";
+import AppIcon from "@/components/common/AppIcon";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -84,7 +85,7 @@ export default function Footer() {
                   justifyContent: "center"
                 }}
               >
-                <span className="material-icons-outlined">keyboard</span>
+                <AppIcon name="keyboard" size={18} />
               </div>
               <span>
                 Type<span className="highlight-emerald">Brush</span>
@@ -99,25 +100,8 @@ export default function Footer() {
                 margin: 0
               }}
             >
-              Free typing test and practice platform. Improve your WPM and accuracy with targeted drills - no account or sign-up required.
+              Free typing test and practice platform. Improve your WPM and accuracy with targeted drills, no account or sign-up required.
             </p>
-            <div style={{ display: "flex", gap: "0.6rem" }}>
-              <a href="#" className="social-circle" aria-label="Social Link 1">
-                <span className="material-icons-outlined" style={{ fontSize: "1rem" }}>
-                  public
-                </span>
-              </a>
-              <a href="#" className="social-circle" aria-label="Social Link 2">
-                <span className="material-icons-outlined" style={{ fontSize: "1rem" }}>
-                  code
-                </span>
-              </a>
-              <a href="#" className="social-circle" aria-label="Social Link 3">
-                <span className="material-icons-outlined" style={{ fontSize: "1rem" }}>
-                  groups
-                </span>
-              </a>
-            </div>
           </div>
 
           {/* Links Grid */}
@@ -244,6 +228,53 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link href="/typing-speed-test" onClick={(e) => handleLinkClick(e, "/typing-speed-test")}>Typing Speed Test</Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Govt Exams & Hindi Column */}
+            <div>
+              <h4
+                style={{
+                  color: "var(--main-color)",
+                  fontSize: "0.95rem",
+                  fontWeight: "700",
+                  margin: "0 0 1rem 0"
+                }}
+              >
+                Govt Exams &amp; Hindi
+              </h4>
+              <ul
+                style={{
+                  listStyle: "none",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "0.6rem",
+                  fontSize: "0.85rem",
+                  padding: 0,
+                  margin: 0
+                }}
+              >
+                <li>
+                  <Link href="/exam" onClick={(e) => handleLinkClick(e, "/exam")}>Exam Hub</Link>
+                </li>
+                <li>
+                  <Link href="/ssc-chsl-typing-test" onClick={(e) => handleLinkClick(e, "/ssc-chsl-typing-test")}>SSC CHSL Test</Link>
+                </li>
+                <li>
+                  <Link href="/ssc-cgl-typing-test" onClick={(e) => handleLinkClick(e, "/ssc-cgl-typing-test")}>SSC CGL DEST</Link>
+                </li>
+                <li>
+                  <Link href="/rrb-ntpc-typing-test" onClick={(e) => handleLinkClick(e, "/rrb-ntpc-typing-test")}>RRB NTPC Test</Link>
+                </li>
+                <li>
+                  <Link href="/hindi-typing-test" onClick={(e) => handleLinkClick(e, "/hindi-typing-test")}>Hindi Typing Test</Link>
+                </li>
+                <li>
+                  <Link href="/hindi-typing-test/mangal" onClick={(e) => handleLinkClick(e, "/hindi-typing-test/mangal")}>Mangal Typing</Link>
+                </li>
+                <li>
+                  <Link href="/hindi-typing-test/kruti-dev" onClick={(e) => handleLinkClick(e, "/hindi-typing-test/kruti-dev")}>Kruti Dev 010</Link>
                 </li>
               </ul>
             </div>

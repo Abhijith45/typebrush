@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Box from "@mui/material/Box";
+import AppIcon from "@/components/common/AppIcon";
 
 export default function BottomNav() {
   const pathname = usePathname();
@@ -51,10 +52,10 @@ export default function BottomNav() {
             >
               <Box
                 component="span"
-                className="material-icons-outlined bottom-nav-icon"
-                sx={{ display: "block" }}
+                className="bottom-nav-icon"
+                sx={{ display: "flex", alignItems: "center", justifyContent: "center" }}
               >
-                {item.icon}
+                <AppIcon name={item.icon} size={20} />
               </Box>
               <Box
                 component="span"
