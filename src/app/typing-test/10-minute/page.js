@@ -33,9 +33,16 @@ export default function TenMinuteTest() {
       </div>
 
       <section className="card" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-        <h2 style={{ fontSize: "1.25rem", color: "var(--accent-color)" }}>Preparing for Typing Exams & Certifications</h2>
-        <p style={{ fontSize: "0.95rem", opacity: 0.8, lineHeight: "1.6rem" }}>
-          Most government and professional typing exams - including SSC CHSL, court clerkships, banking data entry, and state recruitment tests - require 10 minutes of continuous, accurate typing. Regular practice at this duration trains your brain and fingers to maintain concentration and correct posture throughout the full session.
+        <h2 style={{ fontSize: "1.25rem", color: "var(--accent-color)" }}>Preparing for Typing Exams &amp; Certifications</h2>
+        <p style={{ fontSize: "0.95rem", opacity: 0.85, lineHeight: "1.6rem" }}>
+          Most government and professional typing exams, including SSC CHSL, court clerkships, banking data entry, and state recruitment tests, require 10 minutes of continuous, accurate typing. Regular practice at this duration trains your focus and posture throughout the full session.
+        </p>
+        <p style={{ fontSize: "0.95rem", opacity: 0.85, lineHeight: "1.6rem", margin: 0 }}>
+          <strong>When to switch to strict Exam Mode:</strong> This page keeps live character highlighting turned on so you can spot errors as they happen. Once you consistently hold 95% accuracy for the full 10 minutes, move to the{" "}
+          <Link href="/ssc-chsl-typing-test" style={{ color: "var(--accent-color)", textDecoration: "underline" }}>SSC CHSL test</Link>{" "}
+          or{" "}
+          <Link href="/rrb-ntpc-typing-test" style={{ color: "var(--accent-color)", textDecoration: "underline" }}>RRB NTPC test</Link>{" "}
+          to practice in split-screen mode with Highlight Off and Full or Half mistake scoring.
         </p>
         <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", fontSize: "0.9rem", borderTop: "1px solid var(--sub-alt-color)", paddingTop: "1rem" }}>
           <span>Try exam simulators:</span>

@@ -119,6 +119,45 @@ export default function ExamHubPage() {
 
       <ExamReadinessWidget />
 
+      {/* Worked Example */}
+      <section className="card" style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
+        <h2 style={{ fontSize: "1.3rem", margin: 0, color: "var(--main-color)" }}>
+          Worked example: Full and Half mistake scoring
+        </h2>
+        <p style={{ fontSize: "0.95rem", lineHeight: 1.6, margin: 0 }}>
+          Suppose the reference sentence has 7 words:
+        </p>
+        <div
+          style={{
+            fontFamily: "var(--font-mono)",
+            fontSize: "0.9rem",
+            padding: "0.9rem 1rem",
+            borderRadius: "10px",
+            border: "1px solid var(--border-color)",
+            backgroundColor: "var(--bg-color)",
+            lineHeight: 1.7
+          }}
+        >
+          Reference: India conducts skill tests for clerical posts.
+          <br />
+          Typed: india conducts skill test forclerical posts.
+        </div>
+        <ul style={{ margin: 0, paddingLeft: "1.2rem", fontSize: "0.92rem", lineHeight: 1.65 }}>
+          <li>
+            <code>india</code> instead of <code>India</code> counts as a Half Mistake (0.5) because only the capital letter changed.
+          </li>
+          <li>
+            <code>test</code> instead of <code>tests</code> counts as a Full Mistake (1.0) because a letter is missing.
+          </li>
+          <li>
+            <code>forclerical</code> instead of <code>for clerical</code> counts as a Half Mistake (0.5) because the space is missing.
+          </li>
+          <li>
+            Total mistakes equal 2.0 (0.5 + 1.0 + 0.5). Error percentage against the 7-word master passage is 28.57%.
+          </li>
+        </ul>
+      </section>
+
       <ExamRouteGuide
         currentPath="/exam"
         breadcrumbName="Exam Hub"

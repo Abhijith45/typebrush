@@ -60,6 +60,15 @@ export default function SscCglTypingTestPage() {
 
       <ExamSimulator presetId="ssc-cgl-dest" language="en" />
 
+      <section className="card" style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
+        <h2 style={{ fontSize: "1.25rem", margin: 0, color: "var(--main-color)" }}>
+          Why train below 5% error even with a 20% UR cutoff
+        </h2>
+        <p style={{ fontSize: "0.95rem", lineHeight: 1.65, margin: 0 }}>
+          Some posts filled through SSC CGL apply stricter error rules than the baseline 20% cutoff mentioned for general eligibility. Practicing steadily under 5% error at 30 WPM or above leaves margin for nervous mistakes on test day.
+        </p>
+      </section>
+
       <ExamRouteGuide
         currentPath="/ssc-cgl-typing-test"
         breadcrumbName="SSC CGL Typing Test"

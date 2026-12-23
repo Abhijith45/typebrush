@@ -58,6 +58,15 @@ export default function RrbNtpcTypingTestPage() {
 
       <ExamSimulator presetId="rrb-ntpc" language="en" />
 
+      <section className="card" style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+        <h2 style={{ fontSize: "1.25rem", margin: 0, color: "var(--main-color)" }}>
+          Building accuracy without Backspace
+        </h2>
+        <p style={{ fontSize: "0.95rem", lineHeight: 1.65, margin: 0 }}>
+          Start with one 2-minute session at roughly 80% of your usual speed and aim for clean keystrokes. When a typo happens, move directly to the next word instead of stopping to stare at the mistake. Once you finish three consecutive 10-minute mocks under 5% error, begin raising your pace.
+        </p>
+      </section>
+
       <ExamRouteGuide
         currentPath="/rrb-ntpc-typing-test"
         breadcrumbName="RRB NTPC Typing Test"

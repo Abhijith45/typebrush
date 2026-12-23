@@ -110,6 +110,45 @@ export default function TypingTestLanding() {
             <p style={{ fontSize: "0.85rem", opacity: 0.7, marginTop: "0.25rem", lineHeight: "1.4rem" }}>Practice typing digit sequences for data entry and billing roles.</p>
           </Link>
         </div>
+
+        <div className="card" style={{ marginTop: "1.5rem", display: "flex", flexDirection: "column", gap: "1rem" }}>
+          <h3 style={{ fontSize: "1.15rem", margin: 0, color: "var(--accent-color)" }}>
+            Which test duration should you pick?
+          </h3>
+          <div style={{ overflowX: "auto" }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.9rem" }}>
+              <thead>
+                <tr style={{ borderBottom: "1px solid var(--border-color)", textAlign: "left" }}>
+                  <th style={{ padding: "0.55rem 0.5rem" }}>Duration</th>
+                  <th style={{ padding: "0.55rem 0.5rem" }}>Best for</th>
+                  <th style={{ padding: "0.55rem 0.5rem" }}>Recommended next step</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style={{ borderBottom: "1px solid var(--sub-alt-color)" }}>
+                  <td style={{ padding: "0.55rem 0.5rem", fontWeight: 600 }}>1 minute</td>
+                  <td style={{ padding: "0.55rem 0.5rem" }}>Quick baseline WPM check and daily warm-up</td>
+                  <td style={{ padding: "0.55rem 0.5rem" }}>Open the <Link href="/typing-gym" style={{ color: "var(--accent-color)" }}>Typing Gym</Link> to drill missed keys</td>
+                </tr>
+                <tr style={{ borderBottom: "1px solid var(--sub-alt-color)" }}>
+                  <td style={{ padding: "0.55rem 0.5rem", fontWeight: 600 }}>2 minutes</td>
+                  <td style={{ padding: "0.55rem 0.5rem" }}>Checking accuracy consistency after a warm-up</td>
+                  <td style={{ padding: "0.55rem 0.5rem" }}>Hold 95% accuracy before increasing pace</td>
+                </tr>
+                <tr style={{ borderBottom: "1px solid var(--sub-alt-color)" }}>
+                  <td style={{ padding: "0.55rem 0.5rem", fontWeight: 600 }}>5 minutes</td>
+                  <td style={{ padding: "0.55rem 0.5rem" }}>Building finger stamina and steady pacing</td>
+                  <td style={{ padding: "0.55rem 0.5rem" }}>Step up to a 10-minute session once steady</td>
+                </tr>
+                <tr>
+                  <td style={{ padding: "0.55rem 0.5rem", fontWeight: 600 }}>10 minutes</td>
+                  <td style={{ padding: "0.55rem 0.5rem" }}>Matching standard government exam duration</td>
+                  <td style={{ padding: "0.55rem 0.5rem" }}>Switch to <Link href="/exam" style={{ color: "var(--accent-color)" }}>Exam Mode</Link> or <Link href="/hindi-typing-test" style={{ color: "var(--accent-color)" }}>Hindi typing</Link></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
       {/* Educational Content */}

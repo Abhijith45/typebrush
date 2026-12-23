@@ -174,6 +174,49 @@ export default function TouchTypingLanding() {
         </ol>
       </section>
 
+      {/* Four-week practice plan */}
+      <section className="card" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+        <h2 style={{ fontSize: "1.35rem", margin: 0, color: "var(--accent-color)" }}>
+          Four-week touch typing practice plan
+        </h2>
+        <p style={{ margin: 0, fontSize: "0.95rem", opacity: 0.85, lineHeight: 1.6 }}>
+          Practice 10 to 15 minutes a day. Move to the next week once you finish each drill with 95% accuracy or higher.
+        </p>
+        <div style={{ overflowX: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.9rem" }}>
+            <thead>
+              <tr style={{ borderBottom: "1px solid var(--border-color)", textAlign: "left" }}>
+                <th style={{ padding: "0.55rem 0.5rem" }}>Week</th>
+                <th style={{ padding: "0.55rem 0.5rem" }}>Focus</th>
+                <th style={{ padding: "0.55rem 0.5rem" }}>Where to practice</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style={{ borderBottom: "1px solid var(--sub-alt-color)" }}>
+                <td style={{ padding: "0.55rem 0.5rem", fontWeight: 600 }}>Week 1</td>
+                <td style={{ padding: "0.55rem 0.5rem" }}>Home row (ASDF JKL;) without looking down</td>
+                <td style={{ padding: "0.55rem 0.5rem" }}><Link href="/typing-gym" style={{ color: "var(--accent-color)" }}>Typing Gym</Link> starter drills</td>
+              </tr>
+              <tr style={{ borderBottom: "1px solid var(--sub-alt-color)" }}>
+                <td style={{ padding: "0.55rem 0.5rem", fontWeight: 600 }}>Week 2</td>
+                <td style={{ padding: "0.55rem 0.5rem" }}>Top and bottom rows plus Shift capitalization</td>
+                <td style={{ padding: "0.55rem 0.5rem" }}><Link href="/typing-gym" style={{ color: "var(--accent-color)" }}>Typing Gym</Link> row drills</td>
+              </tr>
+              <tr style={{ borderBottom: "1px solid var(--sub-alt-color)" }}>
+                <td style={{ padding: "0.55rem 0.5rem", fontWeight: 600 }}>Week 3</td>
+                <td style={{ padding: "0.55rem 0.5rem" }}>Weak keys and slow key pairs (bigrams)</td>
+                <td style={{ padding: "0.55rem 0.5rem" }}><Link href="/typing-gym" style={{ color: "var(--accent-color)" }}>Typing Gym</Link> weak-key recovery</td>
+              </tr>
+              <tr>
+                <td style={{ padding: "0.55rem 0.5rem", fontWeight: 600 }}>Week 4</td>
+                <td style={{ padding: "0.55rem 0.5rem" }}>5-minute endurance and steady pacing</td>
+                <td style={{ padding: "0.55rem 0.5rem" }}><Link href="/typing-test/5-minute" style={{ color: "var(--accent-color)" }}>5-minute typing test</Link></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       {/* Frequently Asked Questions (FAQ) */}
       <section style={{ display: "flex", flexDirection: "column", gap: "1.25rem", borderTop: "1px solid var(--border-color)", paddingTop: "2rem" }}>
         <h2 style={{ fontSize: "1.6rem" }}>Frequently Asked Questions</h2>

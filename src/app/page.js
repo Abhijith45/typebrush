@@ -1,103 +1,99 @@
 import Link from "next/link";
 import Schema from "@/components/layout/Schema";
 import AppIcon from "@/components/common/AppIcon";
+import { SITE_NAME, SITE_URL } from "@/lib/siteConfig";
 
 export const metadata = {
-  title: "Free Typing Test Online - Check Your WPM & Accuracy | TypeBrush",
-  description: "Take a free online typing test and find out how fast you type. Measure your WPM, accuracy, and error rate in 1 to 10 minutes. No sign-up required.",
+  title: "Free Typing Test Online: WPM, SSC, RRB & Hindi Typing | TypeBrush",
+  description:
+    "Check your WPM, accuracy, and weak keys in the browser. Practice 1 to 10 minute tests, SSC CHSL, SSC CGL DEST, RRB NTPC, and Hindi Mangal or Kruti Dev without signing up.",
   alternates: {
-    canonical: "https://typebrush.softics.in/"
+    canonical: `${SITE_URL}/`
   },
   openGraph: {
-    title: "Free Typing Test Online - Check Your WPM & Accuracy | TypeBrush",
-    description: "Test your typing speed for free. Practice with timed tests, targeted drills, and personalized weak-key training. No account needed.",
-    url: "https://typebrush.softics.in",
-    siteName: "TypeBrush",
-    locale: "en_US",
+    title: "Free Typing Test Online: WPM, SSC, RRB & Hindi Typing | TypeBrush",
+    description:
+      "Check your WPM, accuracy, and weak keys in the browser. Practice timed tests, SSC, RRB NTPC, and Hindi typing with no account required.",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    locale: "en_IN",
     type: "website"
   },
   twitter: {
     card: "summary_large_image",
-    title: "Free Typing Test Online - Check Your WPM & Accuracy | TypeBrush",
-    description: "Test your typing speed for free. Practice with timed tests, targeted drills, and personalized weak-key training. No account needed."
+    title: "Free Typing Test Online: WPM, SSC, RRB & Hindi Typing | TypeBrush",
+    description:
+      "Check your WPM, accuracy, and weak keys in the browser. Timed tests, Typing Gym, SSC, RRB NTPC, and Hindi typing."
   }
 };
+
+const FAQS = [
+  {
+    question: "What is a good typing speed for jobs and exams?",
+    answer:
+      "Most everyday typists fall around 35 to 45 WPM. Indian government clerical tests commonly ask for 30 to 35 WPM in English or 25 to 30 WPM in Hindi. Data entry roles focus on key depressions per hour (KDPH) alongside low error percentages."
+  },
+  {
+    question: "Do I need to create an account or install anything?",
+    answer:
+      "No. All tests, exam presets, Hindi layouts, and PDF scorecards run inside your browser. Your history and readiness stats stay stored locally on your device."
+  },
+  {
+    question: "How do standard typing tests differ from exam mode?",
+    answer:
+      "Standard tests highlight correct and wrong letters as you type. Exam mode uses a split-screen layout with highlighting turned off, optional Backspace Lock, and word-level Full (1.0) or Half (0.5) mistake scoring against category cutoffs."
+  },
+  {
+    question: "Can I practice Hindi typing on an English keyboard?",
+    answer:
+      "Yes. Keep your computer keyboard set to English (US) QWERTY. TypeBrush maps your physical keys directly to Unicode Devanagari for Mangal Remington Gail, Mangal Inscript, and Kruti Dev 010 positions."
+  },
+  {
+    question: "How many minutes a day should I practice?",
+    answer:
+      "Ten to fifteen minutes daily builds steadier muscle memory than one long session each week. Reach 95% accuracy before pushing your speed higher, because heavy backspacing drags net WPM down."
+  },
+  {
+    question: "Does TypeBrush upload the text I type?",
+    answer:
+      "No. Scoring, mistake diffs, and history storage run locally in your browser. Aggregate analytics track basic page visits and test completions, never the text you type."
+  }
+];
 
 export default function Home() {
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "TypeBrush",
-    "url": "https://typebrush.softics.in",
-    "description": "Free online typing test and practice platform. Measure WPM, improve accuracy, and train weak keys - no account required."
+    name: SITE_NAME,
+    url: SITE_URL,
+    description:
+      "Free online typing tests, weak-key drills, Indian government exam simulators, and browser-based Hindi typing with no account required."
   };
 
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is a good typing speed?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The average typing speed is around 40 WPM. Office professionals typically type between 55–75 WPM, while competitive typists often exceed 100 WPM. For most jobs and exams, 40–60 WPM with 95%+ accuracy is considered acceptable."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do I need to sign up to use TypeBrush?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. TypeBrush is completely free and works without an account. Your results and progress are stored locally in your browser - no personal data is sent to any server."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How can I improve my typing speed?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Focus on accuracy before speed. Use all ten fingers and keep them on the home row (ASDF for the left hand, JKL; for the right). Look at the screen, not your hands. Practice for 10–15 minutes daily rather than long sessions once a week."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is WPM?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "WPM stands for Words Per Minute. In typing tests, one 'word' is standardized as 5 characters (including spaces). So if you type 200 characters correctly in 1 minute, your WPM is 40."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How is typing accuracy calculated?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Typing accuracy is calculated as: (Correct Characters / Total Characters Typed) × 100. For example, if you type 190 characters correctly out of 200 total keystrokes, your accuracy is 95%."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How often should I practice typing?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "10–15 minutes of daily practice is more effective than long occasional sessions. Consistent short sessions build muscle memory faster. Use TypeBrush's Typing Gym to practice specific weak keys for targeted improvement."
-        }
+    mainEntity: FAQS.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer
       }
-    ]
+    }))
   };
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "4.5rem" }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: "4rem" }}>
       <Schema data={websiteSchema} />
       <Schema data={faqSchema} />
 
-      {/* Responsive styles */}
-      <style dangerouslySetInnerHTML={{
-        __html: `
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
         .hero-title {
           font-size: 2.25rem;
-          font-weight: 800;
+          font-weight: 700;
           color: var(--main-color);
           line-height: 1.15;
           letter-spacing: -0.03em;
@@ -105,7 +101,7 @@ export default function Home() {
         }
         .section-title {
           font-size: 1.75rem;
-          font-weight: 700;
+          font-weight: 600;
           color: var(--main-color);
           letter-spacing: -0.02em;
           margin: 0;
@@ -115,44 +111,65 @@ export default function Home() {
             font-size: 3rem;
           }
         }
-      `}} />
+      `
+        }}
+      />
 
-      {/* Hero Section */}
+      {/* Hero */}
       <section
         style={{
           textAlign: "center",
-          maxWidth: "820px",
+          maxWidth: "780px",
           margin: "1rem auto 0 auto",
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: "1.5rem"
+          gap: "1.25rem"
         }}
       >
-        <span className="hero-pill">
-          <span style={{ fontSize: "0.6rem" }}>●</span> Free Online Typing Test - No Sign-Up Required
-        </span>
-
         <h1 className="hero-title">
-          Find Out How Fast You Type - <span className="highlight-emerald">Free Typing Test</span>
+          Type faster and cut{" "}
+          <span className="highlight-emerald">avoidable exam mistakes</span>.
         </h1>
 
-        <p style={{ fontSize: "1.15rem", color: "var(--text-color)", maxWidth: "680px", lineHeight: "1.7rem", margin: 0 }}>
-          Measure your typing speed in WPM, check your accuracy, and identify your weak keys. Ideal for students, job seekers, SSC aspirants, data entry operators, and anyone who types for work.
+        <p
+          style={{
+            fontSize: "1.1rem",
+            color: "var(--sub-color)",
+            maxWidth: "660px",
+            lineHeight: 1.65,
+            margin: 0
+          }}
+        >
+          Take a timed English test, drill weak keys in the Typing Gym, or run
+          split-screen mocks for SSC, RRB NTPC, and Hindi skill tests. Everything
+          opens right in your browser with no account required.
         </p>
 
-        <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", justifyContent: "center", marginTop: "0.5rem" }}>
-          <Link href="/typing-test" className="cta-button">
+        <div
+          style={{
+            display: "flex",
+            gap: "0.75rem",
+            flexWrap: "wrap",
+            justifyContent: "center",
+            marginTop: "0.25rem"
+          }}
+        >
+          <Link href="/typing-test/1-minute" className="cta-button">
             <AppIcon name="play_arrow" size={18} />
-            Start Free Typing Test
+            Start 1-minute typing test
           </Link>
-          <Link href="/typing-practice" className="secondary-button">
+          <Link href="/exam" className="secondary-button">
             <AppIcon name="menu_book" size={18} />
-            Practice Typing
+            Open exam simulator
           </Link>
         </div>
 
-        {/* Keyboard Visual Graphic Card */}
+        <p style={{ fontSize: "0.85rem", color: "var(--sub-color)", margin: 0 }}>
+          Works in your browser. 50 English exam passages. 30 Hindi Unicode
+          passages. Results save locally on your device.
+        </p>
+
         <div className="keyboard-card" aria-hidden="true">
           <div className="keyboard-row">
             <div className="key-cap"></div>
@@ -176,272 +193,251 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Trust Signals Row */}
-      <section
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))",
-          gap: "1.75rem"
-        }}
-      >
-        <div className="card" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", padding: "2rem", gap: "0.5rem" }}>
-          <div className="icon-badge icon-badge-emerald" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <AppIcon name="speed" size={20} />
-          </div>
-          <span style={{ fontSize: "2.5rem", fontWeight: "800", color: "var(--accent-color)", lineHeight: 1, display: "block" }}>
-            WPM
-          </span>
-          <span style={{ fontSize: "0.9rem", color: "var(--sub-color)", fontWeight: "600", display: "block" }}>
-            Live Speed Tracking
-          </span>
-        </div>
-
-        <div className="card" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", padding: "2rem", gap: "0.5rem" }}>
-          <div className="icon-badge icon-badge-emerald" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <AppIcon name="track_changes" size={20} />
-          </div>
-          <span style={{ fontSize: "2.5rem", fontWeight: "800", color: "var(--accent-color)", lineHeight: 1, display: "block" }}>
-            100%
-          </span>
-          <span style={{ fontSize: "0.9rem", color: "var(--sub-color)", fontWeight: "600", display: "block" }}>
-            Real-time Accuracy
-          </span>
-        </div>
-
-        <div className="card" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", padding: "2rem", gap: "0.5rem" }}>
-          <div className="icon-badge icon-badge-blue" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <AppIcon name="lock" size={20} />
-          </div>
-          <span style={{ fontSize: "2.5rem", fontWeight: "800", color: "var(--accent-color)", lineHeight: 1, display: "block" }}>
-            Free
-          </span>
-          <span style={{ fontSize: "0.9rem", color: "var(--sub-color)", fontWeight: "600", display: "block" }}>
-            No Account Needed
-          </span>
-        </div>
-      </section>
-
-      {/* Why Choose TypeBrush Section */}
-      <section
-        style={{
-          textAlign: "center",
-          display: "flex",
-          flexDirection: "column",
-          gap: "2.5rem"
-        }}
-      >
-        <h2 className="section-title">
-          Why Use <span className="highlight-emerald">TypeBrush</span>?
-        </h2>
-
-        <div className="grid-cards">
-          <div className="card" style={{ textAlign: "left", gap: "0.75rem", display: "flex", flexDirection: "column" }}>
-            <div className="icon-badge icon-badge-emerald" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <AppIcon name="trending_up" size={20} />
+      {/* Intent Router */}
+      <section style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
+        <h2 className="section-title">Pick what you need right now</h2>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+            gap: "1.25rem"
+          }}
+        >
+          <Link href="/typing-test" className="card" style={{ gap: "0.65rem" }}>
+            <div className="icon-badge icon-badge-emerald" style={{ marginBottom: 0 }}>
+              <AppIcon name="speed" size={20} />
             </div>
-            <h3 style={{ fontSize: "1.15rem", fontWeight: "600", color: "var(--main-color)", margin: 0 }}>
-              Track Your Progress
+            <h3 style={{ fontSize: "1.1rem", fontWeight: 600, color: "var(--main-color)", margin: 0 }}>
+              Quick speed check
             </h3>
-            <p style={{ fontSize: "0.9rem", color: "var(--text-color)", opacity: 0.85, lineHeight: "1.5rem", margin: 0 }}>
-              See your WPM, accuracy, and error rate after every test. Spot weak keys and understand exactly where to improve.
+            <p style={{ fontSize: "0.9rem", color: "var(--sub-color)", lineHeight: 1.55, margin: 0 }}>
+              Run a 1, 2, 5, or 10 minute English test to see your net WPM,
+              accuracy, and error count right after you finish.
             </p>
-          </div>
+            <span style={{ fontSize: "0.85rem", color: "var(--accent-color)", fontWeight: 600, marginTop: "auto" }}>
+              Open timed tests
+            </span>
+          </Link>
 
-          <div className="card" style={{ textAlign: "left", gap: "0.75rem", display: "flex", flexDirection: "column" }}>
-            <div className="icon-badge icon-badge-purple" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <AppIcon name="fitness_center" size={20} />
-            </div>
-            <h3 style={{ fontSize: "1.15rem", fontWeight: "600", color: "var(--main-color)", margin: 0 }}>
-              Targeted Typing Gym
-            </h3>
-            <p style={{ fontSize: "0.9rem", color: "var(--text-color)", opacity: 0.85, lineHeight: "1.5rem", margin: 0 }}>
-              Don&apos;t just test - train. The Typing Gym lets you drill specific keys, finger positions, key pairs, numbers, and symbols to fix your weak spots.
-            </p>
-          </div>
-
-          <div className="card" style={{ textAlign: "left", gap: "0.75rem", display: "flex", flexDirection: "column" }}>
-            <div className="icon-badge icon-badge-orange" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <Link href="/exam" className="card" style={{ gap: "0.65rem" }}>
+            <div className="icon-badge icon-badge-emerald" style={{ marginBottom: 0 }}>
               <AppIcon name="military_tech" size={20} />
             </div>
-            <h3 style={{ fontSize: "1.15rem", fontWeight: "600", color: "var(--main-color)", margin: 0 }}>
-              Exam & Job Ready
+            <h3 style={{ fontSize: "1.1rem", fontWeight: 600, color: "var(--main-color)", margin: 0 }}>
+              Government exam mock
             </h3>
-            <p style={{ fontSize: "0.9rem", color: "var(--text-color)", opacity: 0.85, lineHeight: "1.5rem", margin: 0 }}>
-              Prepare for SSC, banking, government typing exams, data entry tests, and corporate assessments with 1 to 10 minute timed tests.
+            <p style={{ fontSize: "0.9rem", color: "var(--sub-color)", lineHeight: 1.55, margin: 0 }}>
+              Practice SSC CHSL, SSC CGL DEST, and RRB NTPC in a split-screen
+              layout with highlighting turned off and Full or Half mistake scoring.
             </p>
-          </div>
+            <span style={{ fontSize: "0.85rem", color: "var(--accent-color)", fontWeight: 600, marginTop: "auto" }}>
+              Launch exam simulator
+            </span>
+          </Link>
 
-          <div className="card" style={{ textAlign: "left", gap: "0.75rem", display: "flex", flexDirection: "column" }}>
-            <div className="icon-badge icon-badge-teal" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <AppIcon name="bolt" size={20} />
+          <Link href="/hindi-typing-test" className="card" style={{ gap: "0.65rem" }}>
+            <div className="icon-badge icon-badge-emerald" style={{ marginBottom: 0 }}>
+              <AppIcon name="keyboard" size={20} />
             </div>
-            <h3 style={{ fontSize: "1.15rem", fontWeight: "600", color: "var(--main-color)", margin: 0 }}>
-              Instant Results
+            <h3 style={{ fontSize: "1.1rem", fontWeight: 600, color: "var(--main-color)", margin: 0 }}>
+              Hindi typing
             </h3>
-            <p style={{ fontSize: "0.9rem", color: "var(--text-color)", opacity: 0.85, lineHeight: "1.5rem", margin: 0 }}>
-              Get your WPM and accuracy score the moment you finish. Download a printable scorecard or share your result with one tap.
+            <p style={{ fontSize: "0.9rem", color: "var(--sub-color)", lineHeight: 1.55, margin: 0 }}>
+              Use Mangal Remington Gail, Mangal Inscript, or Kruti Dev 010 key
+              positions on a regular English keyboard without changing your system
+              layout.
             </p>
-          </div>
+            <span style={{ fontSize: "0.85rem", color: "var(--accent-color)", fontWeight: 600, marginTop: "auto" }}>
+              Start Hindi typing
+            </span>
+          </Link>
+
+          <Link href="/typing-test/number" className="card" style={{ gap: "0.65rem" }}>
+            <div className="icon-badge icon-badge-emerald" style={{ marginBottom: 0 }}>
+              <AppIcon name="calculate" size={20} />
+            </div>
+            <h3 style={{ fontSize: "1.1rem", fontWeight: 600, color: "var(--main-color)", margin: 0 }}>
+              Data entry and numbers
+            </h3>
+            <p style={{ fontSize: "0.9rem", color: "var(--sub-color)", lineHeight: 1.55, margin: 0 }}>
+              Build accuracy on pure numpad sequences, dates with currency values
+              (Rs. and ₹), and alphanumeric codes like GST numbers and invoice IDs.
+            </p>
+            <span style={{ fontSize: "0.85rem", color: "var(--accent-color)", fontWeight: 600, marginTop: "auto" }}>
+              Practice data entry
+            </span>
+          </Link>
         </div>
       </section>
 
-      {/* Popular Tests Grid */}
+      {/* Popular Timed Tests */}
       <section style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-        <h2 className="section-title">
-          Popular Typing Tests
-        </h2>
+        <h2 className="section-title">Popular timed tests</h2>
         <div className="grid-cards">
           <Link href="/typing-test/1-minute" className="card" style={{ gap: "0.5rem" }}>
-            <span style={{ fontSize: "0.75rem", fontWeight: "700", textTransform: "uppercase", color: "var(--accent-color)" }}>Sprint</span>
-            <h3 style={{ fontSize: "1.15rem", fontWeight: "600", color: "var(--main-color)", margin: 0 }}>
-              1-Minute Typing Test
+            <span style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--accent-color)" }}>
+              Sprint
+            </span>
+            <h3 style={{ fontSize: "1.1rem", fontWeight: 600, color: "var(--main-color)", margin: 0 }}>
+              1-minute typing test
             </h3>
-            <p style={{ fontSize: "0.9rem", opacity: 0.8, margin: 0 }}>
-              The fastest way to check your baseline WPM. Great for a quick warm-up before longer sessions.
+            <p style={{ fontSize: "0.9rem", color: "var(--sub-color)", margin: 0 }}>
+              Fast baseline check for your current WPM before longer practice.
             </p>
-            <span style={{ fontSize: "0.85rem", color: "var(--accent-color)", fontWeight: "bold", marginTop: "auto", display: "flex", alignItems: "center", gap: "0.2rem" }}>
-              Take Test <AppIcon name="arrow_forward" size={16} />
+            <span style={{ fontSize: "0.85rem", color: "var(--accent-color)", fontWeight: 600, marginTop: "auto" }}>
+              Start 1-minute test
             </span>
           </Link>
 
           <Link href="/typing-test/2-minute" className="card" style={{ gap: "0.5rem" }}>
-            <span style={{ fontSize: "0.75rem", fontWeight: "700", textTransform: "uppercase", color: "var(--accent-color)" }}>Standard</span>
-            <h3 style={{ fontSize: "1.15rem", fontWeight: "600", color: "var(--main-color)", margin: 0 }}>
-              2-Minute Typing Test
+            <span style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--accent-color)" }}>
+              Consistency
+            </span>
+            <h3 style={{ fontSize: "1.1rem", fontWeight: 600, color: "var(--main-color)", margin: 0 }}>
+              2-minute typing test
             </h3>
-            <p style={{ fontSize: "0.9rem", opacity: 0.8, margin: 0 }}>
-              Tests your consistency and accuracy over a longer stretch. See how well your speed holds up.
+            <p style={{ fontSize: "0.9rem", color: "var(--sub-color)", margin: 0 }}>
+              Check whether your pace and accuracy stay steady past the first minute.
             </p>
-            <span style={{ fontSize: "0.85rem", color: "var(--accent-color)", fontWeight: "bold", marginTop: "auto", display: "flex", alignItems: "center", gap: "0.2rem" }}>
-              Take Test <AppIcon name="arrow_forward" size={16} />
+            <span style={{ fontSize: "0.85rem", color: "var(--accent-color)", fontWeight: 600, marginTop: "auto" }}>
+              Start 2-minute test
             </span>
           </Link>
 
           <Link href="/typing-test/5-minute" className="card" style={{ gap: "0.5rem" }}>
-            <span style={{ fontSize: "0.75rem", fontWeight: "700", textTransform: "uppercase", color: "var(--accent-color)" }}>Focus</span>
-            <h3 style={{ fontSize: "1.15rem", fontWeight: "600", color: "var(--main-color)", margin: 0 }}>
-              5-Minute Typing Test
+            <span style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--accent-color)" }}>
+              Stamina
+            </span>
+            <h3 style={{ fontSize: "1.1rem", fontWeight: 600, color: "var(--main-color)", margin: 0 }}>
+              5-minute typing test
             </h3>
-            <p style={{ fontSize: "0.9rem", opacity: 0.8, margin: 0 }}>
-              Build stamina and test your sustained speed. Reveals accuracy issues that shorter tests hide.
+            <p style={{ fontSize: "0.9rem", color: "var(--sub-color)", margin: 0 }}>
+              Spot accuracy dips and tired fingers that shorter tests miss.
             </p>
-            <span style={{ fontSize: "0.85rem", color: "var(--accent-color)", fontWeight: "bold", marginTop: "auto", display: "flex", alignItems: "center", gap: "0.2rem" }}>
-              Take Test <AppIcon name="arrow_forward" size={16} />
+            <span style={{ fontSize: "0.85rem", color: "var(--accent-color)", fontWeight: 600, marginTop: "auto" }}>
+              Start 5-minute test
             </span>
           </Link>
 
           <Link href="/typing-test/10-minute" className="card" style={{ gap: "0.5rem" }}>
-            <span style={{ fontSize: "0.75rem", fontWeight: "700", textTransform: "uppercase", color: "var(--accent-color)" }}>Exam Prep</span>
-            <h3 style={{ fontSize: "1.15rem", fontWeight: "600", color: "var(--main-color)", margin: 0 }}>
-              10-Minute Typing Test
-            </h3>
-            <p style={{ fontSize: "0.9rem", opacity: 0.8, margin: 0 }}>
-              Standard duration for typing certifications, SSC exams, and data entry job assessments.
-            </p>
-            <span style={{ fontSize: "0.85rem", color: "var(--accent-color)", fontWeight: "bold", marginTop: "auto", display: "flex", alignItems: "center", gap: "0.2rem" }}>
-              Take Test <AppIcon name="arrow_forward" size={16} />
+            <span style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--accent-color)" }}>
+              Exam length
             </span>
-          </Link>
-
-          <Link href="/typing-test/number" className="card" style={{ gap: "0.5rem" }}>
-            <span style={{ fontSize: "0.75rem", fontWeight: "700", textTransform: "uppercase", color: "var(--accent-color)" }}>Numeric</span>
-            <h3 style={{ fontSize: "1.15rem", fontWeight: "600", color: "var(--main-color)", margin: 0 }}>
-              Number Typing Test
+            <h3 style={{ fontSize: "1.1rem", fontWeight: 600, color: "var(--main-color)", margin: 0 }}>
+              10-minute typing test
             </h3>
-            <p style={{ fontSize: "0.9rem", opacity: 0.8, margin: 0 }}>
-              Practice typing digits and number sequences. Essential for data entry, accounting, and billing roles.
+            <p style={{ fontSize: "0.9rem", color: "var(--sub-color)", margin: 0 }}>
+              Standard length for clerical skill tests and data entry assessments.
             </p>
-            <span style={{ fontSize: "0.85rem", color: "var(--accent-color)", fontWeight: "bold", marginTop: "auto", display: "flex", alignItems: "center", gap: "0.2rem" }}>
-              Take Test <AppIcon name="arrow_forward" size={16} />
+            <span style={{ fontSize: "0.85rem", color: "var(--accent-color)", fontWeight: 600, marginTop: "auto" }}>
+              Start 10-minute test
             </span>
           </Link>
         </div>
       </section>
 
-      {/* Educational & WPM Formula */}
+      {/* Worked Formula Section */}
       <section className="card" style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-        <h2 className="section-title" style={{ margin: 0 }}>
-          How Is Typing Speed Measured?
-        </h2>
-        <p style={{ lineHeight: "1.6rem", margin: 0 }}>
-          Typing speed is measured in Words Per Minute (WPM). To keep measurements fair across short and long words, one &ldquo;word&rdquo; is standardized as 5 keystrokes - including spaces and punctuation.
+        <h2 className="section-title">How TypeBrush measures speed and accuracy</h2>
+        <p style={{ lineHeight: 1.65, margin: 0 }}>
+          Standard typing tests treat 5 characters (including spaces and
+          punctuation) as one word. That keeps scores fair whether a passage uses
+          short words or long ones.
         </p>
-        <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.95rem", color: "var(--accent-color)", backgroundColor: "var(--bg-color)", padding: "1.25rem", borderRadius: "var(--border-radius)", border: "1px solid var(--border-color)", fontWeight: "600" }}>
-          WPM = (Total Correct Characters ÷ 5) ÷ Time in Minutes
+        <div
+          style={{
+            fontFamily: "var(--font-mono)",
+            fontSize: "0.95rem",
+            color: "var(--accent-color)",
+            backgroundColor: "var(--bg-color)",
+            padding: "1rem 1.25rem",
+            borderRadius: "12px",
+            border: "1px solid var(--border-color)",
+            fontWeight: 600,
+            overflowX: "auto"
+          }}
+        >
+          Gross WPM = (Total Characters Typed / 5) / Time in Minutes
+          <br />
+          Accuracy = (Correct Characters / Total Characters Typed) × 100
         </div>
-        <p style={{ lineHeight: "1.6rem", margin: 0 }}>
-          Accuracy measures how many of your keystrokes were correct. Most professional tests require 95% or higher accuracy alongside your WPM score. On TypeBrush, both are calculated live as you type.
+        <p style={{ lineHeight: 1.65, margin: 0 }}>
+          Here is a concrete 10-minute example. Suppose you type 1,750 characters
+          in 10 minutes. Dividing 1,750 by 5 gives 350 standard words. Dividing
+          350 by 10 minutes gives 35 WPM, which is the English speed benchmark
+          for SSC CHSL LDC and JSA. If 1,680 of those 1,750 characters are
+          correct, your accuracy is 96.0%.
         </p>
-        <Link href="/typing-gym" style={{ color: "var(--accent-color)", fontWeight: "600", fontSize: "0.95rem", display: "inline-flex", alignItems: "center", gap: "0.25rem" }}>
-          Improve your weak keys in the Typing Gym <AppIcon name="arrow_forward" size={16} />
+        <Link
+          href="/wpm-calculator"
+          style={{
+            color: "var(--accent-color)",
+            fontWeight: 600,
+            fontSize: "0.95rem",
+            textDecoration: "underline",
+            width: "fit-content"
+          }}
+        >
+          Calculate custom numbers in the WPM calculator
         </Link>
       </section>
 
+      {/* Daily Routine */}
+      <section style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
+        <h2 className="section-title">A simple daily practice routine</h2>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+            gap: "1.25rem"
+          }}
+        >
+          <div className="card" style={{ gap: "0.5rem" }}>
+            <span style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--accent-color)" }}>
+              Step 1
+            </span>
+            <p style={{ fontSize: "0.95rem", lineHeight: 1.6, margin: 0 }}>
+              Take a short 1 or 2 minute test to record your current speed and
+              spot which keys cause mistakes.
+            </p>
+          </div>
+          <div className="card" style={{ gap: "0.5rem" }}>
+            <span style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--accent-color)" }}>
+              Step 2
+            </span>
+            <p style={{ fontSize: "0.95rem", lineHeight: 1.6, margin: 0 }}>
+              Spend 5 minutes inside the{" "}
+              <Link href="/typing-gym" style={{ color: "var(--accent-color)", textDecoration: "underline" }}>
+                Typing Gym
+              </Link>{" "}
+              drilling weak keys, slow key pairs, or number rows.
+            </p>
+          </div>
+          <div className="card" style={{ gap: "0.5rem" }}>
+            <span style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--accent-color)" }}>
+              Step 3
+            </span>
+            <p style={{ fontSize: "0.95rem", lineHeight: 1.6, margin: 0 }}>
+              Finish with one 10 or 15 minute mock in Exam Mode and review the
+              mistake report before closing the tab.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* FAQ */}
-      <section style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-        <h2 className="section-title">
-          Frequently Asked Questions
-        </h2>
+      <section style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
+        <h2 className="section-title">Frequently asked questions</h2>
         <div className="faq-accordion">
-          <details className="faq-item" open>
-            <summary className="faq-summary">
-              <span>What is a good typing speed?</span>
-              <AppIcon name="expand_more" size={18} className="faq-icon" />
-            </summary>
-            <div className="faq-answer">
-              The average is around 40 WPM. Office professionals typically type 55–75 WPM. For most exams and jobs, 40–60 WPM with 95%+ accuracy is acceptable.
-            </div>
-          </details>
-
-          <details className="faq-item">
-            <summary className="faq-summary">
-              <span>What is WPM?</span>
-              <AppIcon name="expand_more" size={18} className="faq-icon" />
-            </summary>
-            <div className="faq-answer">
-              WPM stands for Words Per Minute. In typing tests, one &ldquo;word&rdquo; equals 5 characters. Type 200 correct characters in 1 minute and your WPM is 40.
-            </div>
-          </details>
-
-          <details className="faq-item">
-            <summary className="faq-summary">
-              <span>Do I need to sign up?</span>
-              <AppIcon name="expand_more" size={18} className="faq-icon" />
-            </summary>
-            <div className="faq-answer">
-              No. TypeBrush is completely free and works without an account. Your results and history are stored in your browser - nothing is shared with any server.
-            </div>
-          </details>
-
-          <details className="faq-item">
-            <summary className="faq-summary">
-              <span>How do I improve my typing speed?</span>
-              <AppIcon name="expand_more" size={18} className="faq-icon" />
-            </summary>
-            <div className="faq-answer">
-              Focus on accuracy first. Keep fingers on the home row (ASDF / JKL;), avoid looking at your hands, and practice 10–15 minutes daily. Use the Typing Gym to target weak keys.
-            </div>
-          </details>
-
-          <details className="faq-item">
-            <summary className="faq-summary">
-              <span>How is accuracy calculated?</span>
-              <AppIcon name="expand_more" size={18} className="faq-icon" />
-            </summary>
-            <div className="faq-answer">
-              Accuracy = (Correct Characters ÷ Total Typed) × 100. If you typed 190 correctly out of 200 keystrokes, your accuracy is 95%.
-            </div>
-          </details>
-
-          <details className="faq-item">
-            <summary className="faq-summary">
-              <span>How often should I practice?</span>
-              <AppIcon name="expand_more" size={18} className="faq-icon" />
-            </summary>
-            <div className="faq-answer">
-              10–15 minutes daily is more effective than one long session per week. Short, consistent practice builds muscle memory faster and lasts longer.
-            </div>
-          </details>
+          {FAQS.map((faq, idx) => (
+            <details key={faq.question} className="faq-item" open={idx === 0}>
+              <summary className="faq-summary">
+                <span>{faq.question}</span>
+                <AppIcon name="expand_more" size={18} className="faq-icon" />
+              </summary>
+              <div className="faq-answer">{faq.answer}</div>
+            </details>
+          ))}
         </div>
       </section>
     </div>

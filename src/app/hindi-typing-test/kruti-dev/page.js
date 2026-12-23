@@ -27,6 +27,11 @@ const CUTOFF_ROWS = [
 
 const FAQS = [
   {
+    question: "क्या मुझे कंप्यूटर में Mangal या Kruti Dev इंस्टॉल करना होगा?",
+    answer:
+      "No. TypeBrush renders all 30 Hindi passages in self-hosted Noto Sans Devanagari (SIL OFL). Keep your OS keyboard on English (US) QWERTY and begin typing in the browser."
+  },
+  {
     question: "Why does TypeBrush render Kruti Dev 010 output in Unicode Devanagari?",
     answer:
       "TypeBrush maps physical Kruti Dev 010 key positions 1:1 to Unicode Devanagari rendered with Noto Sans Devanagari (SIL OFL). This gives you authentic Kruti Dev muscle memory without proprietary font licensing issues, garbled copy-paste, or lossy grading."
@@ -58,6 +63,18 @@ export default function KrutiDevTypingPage() {
       </div>
 
       <HindiExamWorkspace presetId="ssc-chsl-ldc" defaultLayout="kruti-dev" />
+
+      <section className="card" style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+        <h2 style={{ fontSize: "1.25rem", margin: 0, color: "var(--accent-color)" }}>
+          Fixing garbled Hindi characters
+        </h2>
+        <p style={{ margin: 0, fontSize: "0.95rem", lineHeight: 1.65 }}>
+          If pressing English keys prints wrong letters or double matras, your operating system
+          Hindi IME is probably active. Switch your taskbar keyboard back to{" "}
+          <strong>English (US) QWERTY</strong>, refresh the tab, and start again. TypeBrush shows a
+          warning banner whenever it detects OS IME composition.
+        </p>
+      </section>
 
       <ExamRouteGuide
         currentPath="/hindi-typing-test/kruti-dev"

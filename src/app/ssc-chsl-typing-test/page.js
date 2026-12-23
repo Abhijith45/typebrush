@@ -61,6 +61,46 @@ export default function SscChslTypingTestPage() {
 
       <SscChslWorkspace />
 
+      {/* KDPH Reference & Practical Checks */}
+      <section className="card" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+        <h2 style={{ fontSize: "1.3rem", margin: 0, color: "var(--main-color)" }}>
+          KDPH to WPM reference for DEO
+        </h2>
+        <div style={{ overflowX: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem", minWidth: "420px" }}>
+            <thead>
+              <tr style={{ borderBottom: "2px solid var(--border-color)", textAlign: "left" }}>
+                <th style={{ padding: "0.6rem" }}>Official target</th>
+                <th style={{ padding: "0.6rem" }}>Key depressions in 15 min</th>
+                <th style={{ padding: "0.6rem" }}>Equivalent gross WPM</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style={{ borderBottom: "1px solid var(--border-color)" }}>
+                <td style={{ padding: "0.6rem", fontWeight: 600 }}>8,000 KDPH</td>
+                <td style={{ padding: "0.6rem" }}>About 2,000 KD</td>
+                <td style={{ padding: "0.6rem" }}>About 26.7 WPM</td>
+              </tr>
+              <tr style={{ borderBottom: "1px solid var(--border-color)" }}>
+                <td style={{ padding: "0.6rem", fontWeight: 600 }}>15,000 KDPH</td>
+                <td style={{ padding: "0.6rem" }}>About 3,750 KD</td>
+                <td style={{ padding: "0.6rem" }}>About 50.0 WPM</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 style={{ fontSize: "1.05rem", margin: "0.25rem 0 0 0", color: "var(--main-color)" }}>
+          Five practical checks before you submit
+        </h3>
+        <ul style={{ margin: 0, paddingLeft: "1.2rem", fontSize: "0.92rem", lineHeight: 1.65 }}>
+          <li>Practice with Highlight Off so plain black text on exam day feels familiar.</li>
+          <li>Keep typing until the clock ends, because unreached words at 00:00 count as omissions.</li>
+          <li>Watch spacing around commas, periods, and hyphens, since a missing space costs 0.5.</li>
+          <li>Check capital letters at the start of sentences and proper nouns.</li>
+          <li>Keep an eye on your backspace count even when it is unlocked, since fewer corrections raise net speed faster.</li>
+        </ul>
+      </section>
+
       <ExamRouteGuide
         currentPath="/ssc-chsl-typing-test"
         breadcrumbName="SSC CHSL Typing Test"

@@ -33,6 +33,40 @@ export default function NumberTest() {
       </div>
 
       <section className="card" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+        <h2 style={{ fontSize: "1.25rem", margin: 0, color: "var(--accent-color)" }}>
+          When to use each number drill
+        </h2>
+        <div style={{ overflowX: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.9rem" }}>
+            <thead>
+              <tr style={{ borderBottom: "1px solid var(--border-color)", textAlign: "left" }}>
+                <th style={{ padding: "0.55rem 0.5rem" }}>Tab</th>
+                <th style={{ padding: "0.55rem 0.5rem" }}>What it practices</th>
+                <th style={{ padding: "0.55rem 0.5rem" }}>Useful for</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style={{ borderBottom: "1px solid var(--sub-alt-color)" }}>
+                <td style={{ padding: "0.55rem 0.5rem", fontWeight: 600 }}>Pure Numpad</td>
+                <td style={{ padding: "0.55rem 0.5rem" }}>Digit blocks, decimals, and rapid numeric runs</td>
+                <td style={{ padding: "0.55rem 0.5rem" }}>Billing desks, inventory entry, and numeric speed checks</td>
+              </tr>
+              <tr style={{ borderBottom: "1px solid var(--sub-alt-color)" }}>
+                <td style={{ padding: "0.55rem 0.5rem", fontWeight: 600 }}>Dates &amp; Currency</td>
+                <td style={{ padding: "0.55rem 0.5rem" }}>Date formats with slashes or dashes plus Rs. and ₹ amounts</td>
+                <td style={{ padding: "0.55rem 0.5rem" }}>Accounting, banking ledgers, and clerk data entry</td>
+              </tr>
+              <tr>
+                <td style={{ padding: "0.55rem 0.5rem", fontWeight: 600 }}>Alphanumeric Codes</td>
+                <td style={{ padding: "0.55rem 0.5rem" }}>Mixed letters and digits like invoice IDs and GST numbers</td>
+                <td style={{ padding: "0.55rem 0.5rem" }}>GST entry, logistics tracking, and government portal forms</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="card" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
         <h2 style={{ fontSize: "1.25rem", color: "var(--accent-color)" }}>Why Practice Number Typing?</h2>
         <p style={{ fontSize: "0.95rem", opacity: 0.8, lineHeight: "1.6rem" }}>
           Typing numbers requires reaching away from the home row to the top number row or using the Numpad - an entirely different muscle movement than standard letter typing. Regular number typing practice builds the accuracy and speed needed for data entry jobs, banking operations, inventory management, and financial record-keeping.

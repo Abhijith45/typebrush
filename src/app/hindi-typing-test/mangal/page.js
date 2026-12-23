@@ -27,6 +27,11 @@ const CUTOFF_ROWS = [
 
 const FAQS = [
   {
+    question: "क्या मुझे कंप्यूटर में Mangal या Kruti Dev इंस्टॉल करना होगा?",
+    answer:
+      "No. TypeBrush renders all 30 Hindi passages in self-hosted Noto Sans Devanagari (SIL OFL). Keep your OS keyboard on English (US) QWERTY and begin typing in the browser."
+  },
+  {
     question: "Does TypeBrush reorder Remington Gail short-i matra (ि) automatically?",
     answer:
       "Yes. Pressing f before a consonant (for example, f + d) automatically places ि after the consonant in Unicode Devanagari (कि), including across halant-linked conjunct clusters (f + D + ; → क्यि)."
@@ -58,6 +63,57 @@ export default function MangalHindiTypingPage() {
       </div>
 
       <HindiExamWorkspace presetId="ssc-chsl-ldc" defaultLayout="remington-gail" />
+
+      <section className="card" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+        <h2 style={{ fontSize: "1.3rem", margin: 0, color: "var(--accent-color)" }}>
+          Remington Gail quick key reference
+        </h2>
+        <div style={{ overflowX: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.9rem" }}>
+            <thead>
+              <tr style={{ borderBottom: "1px solid var(--border-color)", textAlign: "left" }}>
+                <th style={{ padding: "0.6rem 0.5rem" }}>English keys</th>
+                <th style={{ padding: "0.6rem 0.5rem" }}>Output</th>
+                <th style={{ padding: "0.6rem 0.5rem" }}>What happens</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style={{ borderBottom: "1px solid var(--sub-alt-color)" }}>
+                <td style={{ padding: "0.6rem 0.5rem" }}><code>f</code> then <code>d</code></td>
+                <td style={{ padding: "0.6rem 0.5rem" }}>कि</td>
+                <td style={{ padding: "0.6rem 0.5rem" }}>Short-i matra (ि) moves after the consonant automatically</td>
+              </tr>
+              <tr style={{ borderBottom: "1px solid var(--sub-alt-color)" }}>
+                <td style={{ padding: "0.6rem 0.5rem" }}><code>f</code> then <code>D</code> then <code>;</code></td>
+                <td style={{ padding: "0.6rem 0.5rem" }}>क्यि</td>
+                <td style={{ padding: "0.6rem 0.5rem" }}>Short-i matra waits across halant-linked conjuncts</td>
+              </tr>
+              <tr style={{ borderBottom: "1px solid var(--sub-alt-color)" }}>
+                <td style={{ padding: "0.6rem 0.5rem" }}><code>d</code> then <code>e</code> then <code>Shift+Z</code></td>
+                <td style={{ padding: "0.6rem 0.5rem" }}>कर्म</td>
+                <td style={{ padding: "0.6rem 0.5rem" }}>Reph (र्) places before the last consonant cluster</td>
+              </tr>
+              <tr>
+                <td style={{ padding: "0.6rem 0.5rem" }}>Quick Insert bar</td>
+                <td style={{ padding: "0.6rem 0.5rem" }}>द्य, द्ध, क्र, ट्र, ः, ँ, ॅ, ।</td>
+                <td style={{ padding: "0.6rem 0.5rem" }}>Inserts conjuncts and symbols browsers often intercept</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="card" style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+        <h2 style={{ fontSize: "1.25rem", margin: 0, color: "var(--accent-color)" }}>
+          Fixing garbled Hindi characters
+        </h2>
+        <p style={{ margin: 0, fontSize: "0.95rem", lineHeight: 1.65 }}>
+          If pressing English keys prints wrong letters or double matras, your operating system
+          Hindi IME is probably active. Switch your taskbar keyboard back to{" "}
+          <strong>English (US) QWERTY</strong>, refresh the tab, and start again. TypeBrush shows a
+          warning banner whenever it detects OS IME composition.
+        </p>
+      </section>
 
       <ExamRouteGuide
         currentPath="/hindi-typing-test/mangal"
