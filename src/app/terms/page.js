@@ -60,7 +60,14 @@ export default function TermsPage() {
       </section>
 
       <section style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-        <h2 style={{ fontSize: "1.25rem" }}>4. Contact</h2>
+        <h2 style={{ fontSize: "1.25rem" }}>4. Optional accounts and shared devices</h2>
+        <p style={{ fontSize: "0.95rem", lineHeight: "1.6rem" }}>
+          Signing in with Google is optional and only used to sync your typing history across devices. If you sign in on a shared or public computer, sign out from the account menu when you finish.
+        </p>
+      </section>
+
+      <section style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+        <h2 style={{ fontSize: "1.25rem" }}>5. Contact</h2>
         <p style={{ fontSize: "0.95rem", lineHeight: "1.6rem" }}>
           For questions about these terms, email{" "}
           <a href={`mailto:${SITE_CONTACT_EMAIL}`} style={{ color: "var(--accent-color)", textDecoration: "underline" }}>

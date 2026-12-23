@@ -6,6 +6,7 @@ import BottomNav from "@/components/layout/BottomNav";
 import MuiThemeProvider from "@/theme/muiThemeProvider";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
+import AuthProvider from "@/components/auth/AuthProvider";
 import { SITE_NAME, SITE_URL } from "@/lib/siteConfig";
 
 const geistSans = Geist({
@@ -92,10 +93,12 @@ export default function RootLayout({ children }) {
         <GoogleAnalytics />
         <AppRouterCacheProvider>
           <MuiThemeProvider>
-            <Header />
-            <main id="main-content" tabIndex={-1}>{children}</main>
-            <Footer />
-            <BottomNav />
+            <AuthProvider>
+              <Header />
+              <main id="main-content" tabIndex={-1}>{children}</main>
+              <Footer />
+              <BottomNav />
+            </AuthProvider>
           </MuiThemeProvider>
         </AppRouterCacheProvider>
       </body>

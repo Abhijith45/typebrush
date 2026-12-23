@@ -74,7 +74,7 @@ export default function AboutPage() {
           </li>
         </ul>
         <p style={{ fontSize: "0.95rem", lineHeight: 1.6, margin: 0, opacity: 0.9 }}>
-          All scoring runs locally on your device. Basic aggregate analytics (Google Analytics 4) count page visits and test completions without recording the text you type. See our <Link href="/privacy" style={{ color: "var(--accent-color)", textDecoration: "underline" }}>Privacy Policy</Link> for details.
+          All scoring runs locally on your device, and guest play requires no account. If you want your history across devices, optional Google Sign-In syncs scores and progress (never typed text) via Supabase. Basic aggregate analytics (Google Analytics 4) count page visits and test completions without recording what you type. See our <Link href="/privacy" style={{ color: "var(--accent-color)", textDecoration: "underline" }}>Privacy Policy</Link> for details.
         </p>
       </section>
 

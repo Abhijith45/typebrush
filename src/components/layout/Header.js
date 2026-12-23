@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ThemeToggle from "./ThemeToggle";
+import AccountMenu from "@/components/auth/AccountMenu";
 import AppIcon from "@/components/common/AppIcon";
 import Box from "@mui/material/Box";
 
@@ -128,6 +129,7 @@ export default function Header() {
         </Box>
 
         <Box sx={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+          <AccountMenu />
           <ThemeToggle />
         </Box>
       </Box>

@@ -41,10 +41,21 @@ export default function PrivacyPage() {
       <section className="card" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
         <h2 style={{ fontSize: "1.25rem", color: "var(--accent-color)" }}>Local-first typing and zero keystroke logging</h2>
         <p style={{ fontSize: "0.95rem", lineHeight: "1.6rem" }}>
-          TypeBrush does not require account registration and does not keep a server database of your name, email, or typing history.
+          Guest typing requires no account. Keystroke validation, WPM math, mistake diffs, and saved history all run inside your web browser using local storage (IndexedDB and localStorage). We never transmit or store the text you type.
+        </p>
+      </section>
+
+      <section style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+        <h2 style={{ fontSize: "1.25rem" }}>Optional Google Sign-In and cloud sync</h2>
+        <p style={{ fontSize: "0.95rem", lineHeight: "1.6rem" }}>
+          If you choose to sign in with Google to sync history across devices, Supabase stores your email address, user ID, typing scores, exam metadata, gym progress levels, bigram timing stats, and preferences in PostgreSQL with Row-Level Security. Typed passages and raw keystrokes are stripped before syncing and never leave your browser.
         </p>
         <p style={{ fontSize: "0.95rem", lineHeight: "1.6rem" }}>
-          Keystroke validation, WPM math, mistake diffs, and saved results all run inside your web browser using local device storage (IndexedDB and localStorage). We never transmit or store the text you type on our servers.
+          You can clear all synced cloud records anytime from the account menu using <strong>Delete my cloud records</strong>. To remove your Google login entry itself, email{" "}
+          <a href={`mailto:${SITE_CONTACT_EMAIL}`} style={{ color: "var(--accent-color)", textDecoration: "underline" }}>
+            {SITE_CONTACT_EMAIL}
+          </a>{" "}
+          from the signed-in address.
         </p>
       </section>
 

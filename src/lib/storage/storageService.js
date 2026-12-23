@@ -85,7 +85,25 @@ async function dbClear(storeName) {
   }
 }
 
+let syncListener = null;
+
+function notifySync(mutation, skipSync) {
+  if (skipSync || typeof syncListener !== "function") return;
+  try {
+    syncListener(mutation);
+  } catch (err) {
+    console.warn("TypeBrush Storage: sync listener error:", err);
+  }
+}
+
 export const storageService = {
+  /**
+   * Optional hook used by V2.1 AuthProvider to push local mutations to Supabase.
+   * Passing null disconnects sync (guest/offline mode).
+   */
+  setSyncListener(fn) {
+    syncListener = typeof fn === "function" ? fn : null;
+  },
   /**
    * Probes active database health. Delegates to storageHealth module.
    */
@@ -102,9 +120,11 @@ export const storageService = {
   },
 
           // Typing results store
-  async saveTypingResult(result) {
+  async saveTypingResult(result, { skipSync = false } = {}) {
     const id = result.id || `test-${result.timestamp || Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
-    await dbPut(STORES.TYPING_RESULTS, { ...result, id });
+    const record = { ...result, id };
+    await dbPut(STORES.TYPING_RESULTS, record);
+    notifySync({ type: "typing_result", record }, skipSync);
     return id;
   },
 
@@ -119,9 +139,11 @@ export const storageService = {
   },
 
           // Gym sessions store
-  async saveGymSession(session) {
+  async saveGymSession(session, { skipSync = false } = {}) {
     const id = session.id || `prac-${session.timestamp || Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
-    await dbPut(STORES.GYM_SESSIONS, { ...session, id });
+    const record = { ...session, id };
+    await dbPut(STORES.GYM_SESSIONS, record);
+    notifySync({ type: "gym_session", record }, skipSync);
     return id;
   },
 
@@ -134,8 +156,9 @@ export const storageService = {
   },
 
           // Progress tracking store
-  async saveGymProgress(programId, levelNumber) {
+  async saveGymProgress(programId, levelNumber, { skipSync = false } = {}) {
     await dbPut(STORES.PROGRESS_TRACKING, { programId, level: levelNumber });
+    notifySync({ type: "gym_progress", programId, level: levelNumber }, skipSync);
   },
 
   async getGymProgress() {
@@ -148,11 +171,12 @@ export const storageService = {
   },
 
           // Exam attempts store (V2)
-  async saveExamAttempt(attempt) {
+  async saveExamAttempt(attempt, { skipSync = false } = {}) {
     const timestamp = attempt.timestamp || Date.now();
     const id = attempt.id || `exam-${timestamp}-${Math.random().toString(36).slice(2, 9)}`;
     const record = { ...attempt, id, timestamp };
     await dbPut(STORES.EXAM_ATTEMPTS, record);
+    notifySync({ type: "exam_attempt", record }, skipSync);
     return id;
   },
 
@@ -198,7 +222,13 @@ export const storageService = {
     };
 
     await dbPut(STORES.BIGRAM_STATS, updated);
+    notifySync({ type: "bigram_stat", record: updated }, false);
     return updated;
+  },
+
+  async putRawBigramStat(stat) {
+    if (!stat || !stat.pair) return;
+    await dbPut(STORES.BIGRAM_STATS, stat);
   },
 
   async getBigramStats() {
@@ -210,32 +240,36 @@ export const storageService = {
   },
 
           // Lightweight LocalStorage preferences
-  saveGoals(goals) {
+  saveGoals(goals, { skipSync = false } = {}) {
     localStorageService.setItem(GOALS_KEY, goals);
+    notifySync({ type: "preferences" }, skipSync);
   },
 
   getGoals() {
     return localStorageService.getItem(GOALS_KEY, { targetWpm: 60, targetAccuracy: 95 });
   },
 
-  saveTheme(theme) {
+  saveTheme(theme, { skipSync = false } = {}) {
     localStorageService.setItem(THEME_KEY, theme);
+    notifySync({ type: "preferences" }, skipSync);
   },
 
   getTheme() {
     return localStorageService.getItem(THEME_KEY, "dark");
   },
 
-  saveLastTimer(seconds) {
+  saveLastTimer(seconds, { skipSync = false } = {}) {
     localStorageService.setItem(LAST_TIMER_KEY, seconds);
+    notifySync({ type: "preferences" }, skipSync);
   },
 
   getLastTimer() {
     return localStorageService.getItem(LAST_TIMER_KEY, 60);
   },
 
-  saveLastMode(mode) {
+  saveLastMode(mode, { skipSync = false } = {}) {
     localStorageService.setItem(LAST_MODE_KEY, mode);
+    notifySync({ type: "preferences" }, skipSync);
   },
 
   getLastMode() {

@@ -53,3 +53,15 @@ export function trackScorecardPdfDownloaded(params = {}) {
 export function trackExamPassInterestClick(source = "unknown") {
   trackEvent("exam_pass_interest_click", { source });
 }
+
+export function trackAuthSignInStart() {
+  trackEvent("auth_signin_start");
+}
+
+export function trackAuthSignInSuccess() {
+  trackEvent("auth_signin_success");
+}
+
+export function trackAuthSyncComplete(params = {}) {
+  trackEvent("auth_sync_complete", params);
+}
