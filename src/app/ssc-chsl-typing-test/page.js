@@ -5,7 +5,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/siteConfig";
 export const metadata = {
   title: "SSC CHSL Typing Test 10 Minute (LDC/JSA & DEO) | TypeBrush",
   description:
-    "Free SSC CHSL typing test online with Full/Half mistake calculation. Switch between LDC/JSA (10 min, 35 WPM) and DEO (15 min, 8,000/15,000 KDPH) with PDF scorecards.",
+    "Free SSC CHSL typing test with Full/Half mistake scoring. Practice LDC/JSA (10 min, 35 WPM) and DEO (15 min, 8,000/15,000 KDPH) with PDF scorecards.",
   alternates: {
     canonical: `${SITE_URL}/ssc-chsl-typing-test`
   },

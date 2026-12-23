@@ -5,14 +5,14 @@ import ExamRouteGuide from "@/components/exam/ExamRouteGuide";
 import { SITE_NAME, SITE_URL } from "@/lib/siteConfig";
 
 export const metadata = {
-  title: "Government Exam Typing Test Simulator: SSC, RRB & High Court | TypeBrush",
+  title: "SSC, RRB & Govt Exam Typing Simulator | TypeBrush",
   description:
     "Free Indian government exam typing test simulator for SSC CGL DEST, SSC CHSL LDC/DEO, RRB NTPC, and Hindi Mangal / Kruti Dev with Full/Half mistake evaluation.",
   alternates: {
     canonical: `${SITE_URL}/exam`
   },
   openGraph: {
-    title: "Government Exam Typing Test Simulator: SSC, RRB & High Court | TypeBrush",
+    title: "SSC, RRB & Govt Exam Typing Simulator | TypeBrush",
     description:
       "Practice authentic SSC, RRB NTPC, and Hindi typing skill tests online with official Full/Half mistake evaluation and PDF scorecards.",
     url: `${SITE_URL}/exam`,

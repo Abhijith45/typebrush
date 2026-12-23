@@ -3,13 +3,13 @@ import AppIcon from "@/components/common/AppIcon";
 import Schema from "@/components/layout/Schema";
 
 export const metadata = {
-  title: "Touch Typing Guide - Learn Finger Positions & Typing Posture | TypeBrush",
+  title: "Touch Typing Guide: Finger Positions & Plan | TypeBrush",
   description: "Learn how to touch type without looking at your keyboard. Master home row finger placements, typing ergonomics, and practice plans for faster WPM.",
   alternates: {
     canonical: "https://typebrush.softics.in/touch-typing"
   },
   openGraph: {
-    title: "Touch Typing Guide - Learn Finger Positions & Typing Posture | TypeBrush",
+    title: "Touch Typing Guide: Finger Positions & Plan | TypeBrush",
     description: "Master the art of touch typing. Our complete guide covers finger positions, home row rules, ergonomics, and strategies to boost your WPM.",
     url: "https://typebrush.softics.in/touch-typing",
     siteName: "TypeBrush",

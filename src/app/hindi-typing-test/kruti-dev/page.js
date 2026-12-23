@@ -5,7 +5,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/siteConfig";
 export const metadata = {
   title: "Kruti Dev 010 Typing Test Online (Zero Install) | TypeBrush",
   description:
-    "Free Kruti Dev 010 Hindi typing test online for UPSSSC, Rajasthan, Bihar, and MP exams. Muscle-memory Kruti Dev key positions rendered in clean Unicode Devanagari with Full/Half scoring.",
+    "Free Kruti Dev 010 Hindi typing test for UPSSSC, Rajasthan, Bihar, and MP exams. Key positions map to clean Unicode Devanagari with Full/Half scoring.",
   alternates: {
     canonical: `${SITE_URL}/hindi-typing-test/kruti-dev`
   },

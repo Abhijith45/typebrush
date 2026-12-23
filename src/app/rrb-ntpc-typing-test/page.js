@@ -6,7 +6,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/siteConfig";
 export const metadata = {
   title: "RRB NTPC Typing Test Online (Backspace Lock Mode) | TypeBrush",
   description:
-    "Free RRB NTPC & State Court typing test online with Backspace Lock enabled by default. 10-minute 30 WPM simulator with Full/Half mistake evaluation and transparent RRB rule note.",
+    "Free RRB NTPC typing test online with Backspace Lock enabled. 10-minute 30 WPM practice with Full/Half mistake scoring and official rule note.",
   alternates: {
     canonical: `${SITE_URL}/rrb-ntpc-typing-test`
   },

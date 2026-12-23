@@ -4,13 +4,13 @@ import AppIcon from "@/components/common/AppIcon";
 import Schema from "@/components/layout/Schema";
 
 export const metadata = {
-  title: "WPM Calculator - Words Per Minute Typing Speed Calculator | TypeBrush",
+  title: "WPM Calculator: Speed & Accuracy Tool | TypeBrush",
   description: "Calculate your typing WPM speed and accuracy with our free online WPM calculator. Learn how character-to-word conversions and accuracy formulas operate.",
   alternates: {
     canonical: "https://typebrush.softics.in/wpm-calculator"
   },
   openGraph: {
-    title: "WPM Calculator - Words Per Minute Typing Speed Calculator | TypeBrush",
+    title: "WPM Calculator: Speed & Accuracy Tool | TypeBrush",
     description: "Calculate your typing WPM speed and accuracy with our free online WPM calculator. Learn how character-to-word conversions and accuracy formulas operate.",
     url: "https://typebrush.softics.in/wpm-calculator",
     siteName: "TypeBrush",

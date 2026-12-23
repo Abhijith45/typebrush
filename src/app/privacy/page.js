@@ -1,44 +1,67 @@
-import { SITE_CONTACT_EMAIL, SITE_URL } from "@/lib/siteConfig";
+import Schema from "@/components/layout/Schema";
+import { SITE_CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/siteConfig";
 
 export const metadata = {
   title: "Privacy Policy | TypeBrush",
-  description: "Read the TypeBrush Privacy Policy. Typing tests run client-side without mandatory accounts or keystroke logging.",
+  description: "Read how TypeBrush handles local browser storage, aggregate analytics, and keystroke privacy without requiring an account.",
   alternates: {
     canonical: `${SITE_URL}/privacy`
+  },
+  openGraph: {
+    title: "Privacy Policy | TypeBrush",
+    description: "Typing tests run locally in your browser with no mandatory accounts and zero keystroke logging.",
+    url: `${SITE_URL}/privacy`,
+    siteName: SITE_NAME,
+    locale: "en_IN",
+    type: "website"
   }
 };
 
 export default function PrivacyPage() {
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Privacy Policy", item: `${SITE_URL}/privacy` }
+    ]
+  };
+
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "2rem", maxWidth: "800px", margin: "0 auto" }}>
+      <Schema data={breadcrumbSchema} />
+
       <div>
         <h1 style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>Privacy Policy</h1>
         <p style={{ color: "var(--text-color)", opacity: 0.85 }}>
-          Last updated: August 10, 2026
+          Last updated: December 23, 2026
         </p>
       </div>
 
       <section className="card" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-        <h2 style={{ fontSize: "1.25rem", color: "var(--accent-color)" }}>No Tracking, Just Typing</h2>
+        <h2 style={{ fontSize: "1.25rem", color: "var(--accent-color)" }}>Local-first typing and zero keystroke logging</h2>
         <p style={{ fontSize: "0.95rem", lineHeight: "1.6rem" }}>
-          At TypeBrush, privacy is not a feature-it is our architecture. We do not require account registration, and we do not maintain database records of your name, email, or typing performance.
+          TypeBrush does not require account registration and does not keep a server database of your name, email, or typing history.
         </p>
         <p style={{ fontSize: "0.95rem", lineHeight: "1.6rem" }}>
-          All calculation processes, keystroke validations, speed tracking (WPM), and mistake counts are computed locally in your web browser. No key logging data is transmitted to our servers.
-        </p>
-      </section>
-
-      <section style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-        <h2 style={{ fontSize: "1.25rem" }}>Analytics & Third-Party Cookies</h2>
-        <p style={{ fontSize: "0.95rem", lineHeight: "1.6rem" }}>
-          We may use aggregate analytics (such as Google Analytics 4) to understand page visits and feature usage (for example, test starts, completions, and layout selections). We never transmit or log the text you type. No targeted tracking ads are displayed during active typing sessions.
+          Keystroke validation, WPM math, mistake diffs, and saved results all run inside your web browser using local device storage (IndexedDB and localStorage). We never transmit or store the text you type on our servers.
         </p>
       </section>
 
       <section style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-        <h2 style={{ fontSize: "1.25rem" }}>Contact Us</h2>
+        <h2 style={{ fontSize: "1.25rem" }}>Analytics and cookies</h2>
         <p style={{ fontSize: "0.95rem", lineHeight: "1.6rem" }}>
-          If you have questions regarding this privacy statement, you can consult our public codebase or contact us at {SITE_CONTACT_EMAIL}.
+          We use Google Analytics 4 to measure aggregate page visits and basic feature events such as test starts, test completions, and Hindi layout choices. We never send typed passages or individual keystrokes to analytics. We do not display targeted ads during typing sessions.
+        </p>
+      </section>
+
+      <section style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+        <h2 style={{ fontSize: "1.25rem" }}>Contact</h2>
+        <p style={{ fontSize: "0.95rem", lineHeight: "1.6rem" }}>
+          Questions about this policy can be sent to{" "}
+          <a href={`mailto:${SITE_CONTACT_EMAIL}`} style={{ color: "var(--accent-color)", textDecoration: "underline" }}>
+            {SITE_CONTACT_EMAIL}
+          </a>.
         </p>
       </section>
     </div>

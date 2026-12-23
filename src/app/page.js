@@ -6,7 +6,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/siteConfig";
 export const metadata = {
   title: "Free Typing Test Online: WPM, SSC, RRB & Hindi Typing | TypeBrush",
   description:
-    "Check your WPM, accuracy, and weak keys in the browser. Practice 1 to 10 minute tests, SSC CHSL, SSC CGL DEST, RRB NTPC, and Hindi Mangal or Kruti Dev without signing up.",
+    "Check WPM, accuracy, and weak keys in your browser. Practice timed tests, SSC CHSL, SSC CGL DEST, RRB NTPC, and Hindi Mangal or Kruti Dev free.",
   alternates: {
     canonical: `${SITE_URL}/`
   },

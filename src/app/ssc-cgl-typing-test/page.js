@@ -5,7 +5,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/siteConfig";
 export const metadata = {
   title: "SSC CGL Typing Test Online (Tier-2 DEST Practice) | TypeBrush",
   description:
-    "Free SSC CGL Tier-2 DEST typing test online. 15-minute English passage simulator (~2,000 key depressions) with UR 20%, OBC/EWS 25%, and SC/ST 30% Full/Half mistake evaluation.",
+    "Free SSC CGL Tier-2 DEST typing test. 15-minute English simulator (~2,000 KD) with UR 20%, OBC/EWS 25%, and SC/ST 30% Full/Half mistake scoring.",
   alternates: {
     canonical: `${SITE_URL}/ssc-cgl-typing-test`
   },

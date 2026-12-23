@@ -3,9 +3,9 @@ import ExamRouteGuide from "@/components/exam/ExamRouteGuide";
 import { SITE_NAME, SITE_URL } from "@/lib/siteConfig";
 
 export const metadata = {
-  title: "Hindi Typing Test Mangal Remington Gail & Inscript Online | TypeBrush",
+  title: "Mangal Hindi Typing Test (Remington & Inscript) | TypeBrush",
   description:
-    "Free Mangal Unicode Hindi typing test online supporting Remington Gail (pre-base short-i matra reordering) and Inscript layouts with visual keyboard guide and Full/Half mistake evaluation.",
+    "Free Mangal Unicode Hindi typing test with Remington Gail matra reordering, Inscript layout, visual keyboard guide, and Full/Half mistake scoring.",
   alternates: {
     canonical: `${SITE_URL}/hindi-typing-test/mangal`
   },

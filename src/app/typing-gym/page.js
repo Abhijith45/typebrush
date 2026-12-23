@@ -6,14 +6,14 @@ import AppIcon from "@/components/common/AppIcon";
 import Schema from "@/components/layout/Schema";
 
 export const metadata = {
-  title: "Typing Gym - Train Weak Keys & Build Typing Muscle Memory | TypeBrush",
-  description: "TypeBrush Typing Gym helps you practice specific keyboard keys, finger placement, key pairs, numbers, symbols, and speed drills. Fix your weak spots and type faster.",
+  title: "Typing Gym: Weak-Key & Speed Drills | TypeBrush",
+  description: "Practice weak keys, finger placement, key pairs, numbers, symbols, and short speed drills in the TypeBrush Typing Gym. Save progress locally.",
   alternates: {
     canonical: "https://typebrush.softics.in/typing-gym"
   },
   openGraph: {
-    title: "Typing Gym - Train Weak Keys & Build Typing Muscle Memory | TypeBrush",
-    description: "Don't just test - train. The Typing Gym targets your specific weak keys, finger placement, and key pairs so every practice session counts.",
+    title: "Typing Gym: Weak-Key & Speed Drills | TypeBrush",
+    description: "Target your weak keys, finger placement, and slow key pairs so every practice session builds real speed.",
     url: "https://typebrush.softics.in/typing-gym",
     siteName: "TypeBrush",
     locale: "en_US",

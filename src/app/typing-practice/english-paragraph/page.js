@@ -2,8 +2,8 @@ import Link from "next/link";
 import ParagraphPracticeContainer from "@/components/typing/ParagraphPracticeContainer";
 
 export const metadata = {
-  title: "English Paragraph Typing Practice - Free Online Exercises | TypeBrush",
-  description: "Practice typing English paragraphs at your own pace. Choose Easy, Medium, or Hard difficulty. No timer, no pressure - just focused accuracy practice.",
+  title: "English Paragraph Typing Practice (Free) | TypeBrush",
+  description: "Practice typing English paragraphs at your own pace. Choose Easy, Medium, or Hard difficulty for untimed accuracy practice with no account needed.",
   alternates: {
     canonical: "https://typebrush.softics.in/typing-practice/english-paragraph"
   },
