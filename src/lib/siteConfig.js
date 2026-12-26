@@ -3,6 +3,14 @@ export const SITE_URL = `https://${SITE_DOMAIN}`;
 export const SITE_NAME = "TypeBrush";
 export const SITE_CONTACT_EMAIL = "softicsit@gmail.com";
 
+export const SITE_LOGO_ICONS = {
+  16: "https://res.cloudinary.com/rawabhi/image/upload/v1798207008/typebrush_16px_zvzsyu.png",
+  32: "https://res.cloudinary.com/rawabhi/image/upload/v1798207008/typebrush_32px_culdb6.png",
+  48: "https://res.cloudinary.com/rawabhi/image/upload/v1798207007/typebrush_48px_n5tpva.png",
+  180: "https://res.cloudinary.com/rawabhi/image/upload/v1798207007/typebrush_180px_n3hkes.png",
+  512: "https://res.cloudinary.com/rawabhi/image/upload/v1798207008/typebrush_512px_i9k4cq.png"
+};
+
 export const RETAINED_V1_ROUTES = [
   "",
   "/typing-test",

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ThemeToggle from "./ThemeToggle";
 import AccountMenu from "@/components/auth/AccountMenu";
-import AppIcon from "@/components/common/AppIcon";
+import { SITE_LOGO_ICONS } from "@/lib/siteConfig";
 import Box from "@mui/material/Box";
 
 function NavLink({ href, children }) {
@@ -90,21 +90,21 @@ export default function Header() {
               gap: "0.5rem"
             }}
           >
-            <Box
-              className="icon-badge icon-badge-emerald"
-              sx={{
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={SITE_LOGO_ICONS[48]}
+              alt=""
+              aria-hidden="true"
+              width={36}
+              height={36}
+              style={{
                 width: "36px",
                 height: "36px",
-                fontSize: "1.2rem",
-                margin: 0,
-                borderRadius: "50%",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center"
+                display: "block",
+                objectFit: "contain",
+                flexShrink: 0
               }}
-            >
-              <AppIcon name="keyboard" size={20} />
-            </Box>
+            />
             <span>
               Type<span className="highlight-emerald">Brush</span>
             </span>

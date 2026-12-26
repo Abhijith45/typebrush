@@ -5,8 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Snackbar, Alert } from "@mui/material";
 import FeedbackDialog from "@/components/feedback/FeedbackDialog";
-import { SITE_DOMAIN } from "@/lib/siteConfig";
-import AppIcon from "@/components/common/AppIcon";
+import { SITE_DOMAIN, SITE_LOGO_ICONS } from "@/lib/siteConfig";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -72,21 +71,21 @@ export default function Footer() {
                 textDecoration: "none"
               }}
             >
-              <div
-                className="icon-badge icon-badge-emerald"
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={SITE_LOGO_ICONS[48]}
+                alt=""
+                aria-hidden="true"
+                width={34}
+                height={34}
                 style={{
                   width: "34px",
                   height: "34px",
-                  fontSize: "1.1rem",
-                  margin: 0,
-                  borderRadius: "50%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center"
+                  display: "block",
+                  objectFit: "contain",
+                  flexShrink: 0
                 }}
-              >
-                <AppIcon name="keyboard" size={18} />
-              </div>
+              />
               <span>
                 Type<span className="highlight-emerald">Brush</span>
               </span>

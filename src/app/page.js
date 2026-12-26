@@ -170,26 +170,27 @@ export default function Home() {
           passages. Results save locally on your device.
         </p>
 
-        <div className="keyboard-card" aria-hidden="true">
-          <div className="keyboard-row">
-            <div className="key-cap"></div>
-            <div className="key-cap"></div>
-            <div className="key-cap active-emerald"></div>
-            <div className="key-cap"></div>
-            <div className="key-cap"></div>
-            <div className="key-cap"></div>
-          </div>
-          <div className="keyboard-row">
-            <div className="key-cap"></div>
-            <div className="key-cap active-teal"></div>
-            <div className="key-cap"></div>
-            <div className="key-cap"></div>
-            <div className="key-cap"></div>
-          </div>
-          <div className="keyboard-row">
-            <div className="key-cap" style={{ width: "90px" }}></div>
-            <div className="key-cap"></div>
-          </div>
+        <div
+          style={{
+            width: "100%",
+            maxWidth: "480px",
+            margin: "0.75rem auto 0 auto"
+          }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="https://res.cloudinary.com/rawabhi/image/upload/v1798211865/English_Keyboard_qbfofv.png"
+            alt="English QWERTY keyboard layout"
+            fetchPriority="high"
+            decoding="async"
+            style={{
+              width: "100%",
+              height: "auto",
+              display: "block",
+              objectFit: "contain",
+              borderRadius: "14px"
+            }}
+          />
         </div>
       </section>
 

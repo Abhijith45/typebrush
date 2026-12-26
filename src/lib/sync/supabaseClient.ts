@@ -15,6 +15,14 @@ export function isSupabaseConfigured(): boolean {
 }
 
 /**
+ * Gate Google OAuth button until Google provider is enabled in Supabase dashboard.
+ * Set NEXT_PUBLIC_ENABLE_GOOGLE_AUTH=true to show "Continue with Google".
+ */
+export function isGoogleAuthEnabled(): boolean {
+  return process.env.NEXT_PUBLIC_ENABLE_GOOGLE_AUTH === "true";
+}
+
+/**
  * Returns a singleton browser Supabase client using PKCE OAuth.
  * Returns null safely on the server or when env vars are not configured.
  */

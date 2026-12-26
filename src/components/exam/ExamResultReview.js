@@ -10,6 +10,8 @@ import Alert from "@mui/material/Alert";
 import TextField from "@mui/material/TextField";
 import AppIcon from "@/components/common/AppIcon";
 import { generateExamScorecard } from "@/lib/scorecard/generateExamScorecard";
+import { submitFeedback } from "@/services/feedbackService";
+import { validateEmail } from "@/lib/sync/authValidation";
 import {
   trackExamPassInterestClick,
   trackScorecardPdfDownloaded
@@ -36,7 +38,11 @@ export default function ExamResultReview({
   const [candidateName, setCandidateName] = useState("");
   const [downloading, setDownloading] = useState(false);
   const [interestLogged, setInterestLogged] = useState(false);
+  const [waitlistEmail, setWaitlistEmail] = useState("");
+  const [waitlistError, setWaitlistError] = useState("");
+  const [waitlistSubmitting, setWaitlistSubmitting] = useState(false);
   const candidateNameId = useId();
+  const waitlistEmailId = useId();
 
   const visibleTokens = useMemo(() => {
     if (filter === "mistakes") {
@@ -60,9 +66,33 @@ export default function ExamResultReview({
     }
   };
 
-  const handleInterestClick = () => {
-    trackExamPassInterestClick(`exam-result-${result.presetId}`);
-    setInterestLogged(true);
+  const handleWaitlistSubmit = async (e) => {
+    e.preventDefault();
+    setWaitlistError("");
+    const check = validateEmail(waitlistEmail);
+    if (!check.valid) {
+      setWaitlistError(check.error);
+      return;
+    }
+
+    setWaitlistSubmitting(true);
+    try {
+      trackExamPassInterestClick(`exam-result-${result.presetId}`);
+      if (process.env.NEXT_PUBLIC_FEEDBACK_API_URL) {
+        await submitFeedback({
+          rating: 5,
+          type: "Exam Pass Waitlist",
+          message: `Exam Pass waitlist signup from ${result.presetId} (${result.language})`,
+          email: waitlistEmail.trim()
+        });
+      }
+      setInterestLogged(true);
+      setWaitlistEmail("");
+    } catch {
+      setWaitlistError("Could not save right now. Please try again.");
+    } finally {
+      setWaitlistSubmitting(false);
+    }
   };
 
   const isPass = result.verdict === "PASS";
@@ -316,10 +346,8 @@ export default function ExamResultReview({
       <Box
         sx={{
           display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "1rem",
+          flexDirection: "column",
+          gap: "0.75rem",
           padding: "1rem 1.25rem",
           borderRadius: "12px",
           border: "1px dashed var(--border-color)",
@@ -328,21 +356,68 @@ export default function ExamResultReview({
       >
         <Box>
           <Typography sx={{ fontWeight: 700, fontSize: "0.95rem", color: "var(--main-color)" }}>
-            Coming Soon: TypeBrush Exam Pass
+            Coming soon: TypeBrush Exam Pass
           </Typography>
-          <Typography sx={{ fontSize: "0.85rem", color: "var(--sub-color)" }}>
-            Save progress across devices, unlock 100+ SSC/RRB mocks, and archive PDF reports.
+          <Typography sx={{ fontSize: "0.85rem", color: "var(--sub-color)", mt: 0.25 }}>
+            100+ SSC and RRB mock passages, archived PDF reports, and exam-day analytics. Cross-device sync is already free with an optional account.
           </Typography>
         </Box>
-        <Button
-          variant="outlined"
-          size="small"
-          onClick={handleInterestClick}
-          disabled={interestLogged}
-          sx={{ textTransform: "none", fontWeight: 600 }}
-        >
-          {interestLogged ? "Interest recorded" : "Notify Me"}
-        </Button>
+        {interestLogged ? (
+          <Typography sx={{ fontSize: "0.85rem", fontWeight: 600, color: "var(--pass-text)" }}>
+            You are on the early-access list. We will email you when Exam Pass opens.
+          </Typography>
+        ) : (
+          <Box
+            component="form"
+            onSubmit={handleWaitlistSubmit}
+            noValidate
+            sx={{ display: "flex", flexWrap: "wrap", gap: "0.6rem", alignItems: "flex-start" }}
+          >
+            <TextField
+              id={waitlistEmailId}
+              name="waitlistEmail"
+              type="email"
+              size="small"
+              label="Email for early access"
+              placeholder="you@example.com"
+              value={waitlistEmail}
+              onChange={(e) => {
+                setWaitlistEmail(e.target.value);
+                if (waitlistError) setWaitlistError("");
+              }}
+              error={Boolean(waitlistError)}
+              helperText={waitlistError || undefined}
+              disabled={waitlistSubmitting}
+              sx={{
+                minWidth: { xs: "100%", sm: 260 },
+                flex: { sm: "1 1 260px" },
+                "& .MuiInputBase-input": { color: "var(--main-color)" },
+                "& .MuiInputLabel-root": { color: "var(--sub-color)" },
+                "& .MuiOutlinedInput-notchedOutline": { borderColor: "var(--border-color)" }
+              }}
+            />
+            <Button
+              type="submit"
+              variant="outlined"
+              size="medium"
+              disabled={waitlistSubmitting}
+              sx={{
+                textTransform: "none",
+                fontWeight: 600,
+                borderColor: "var(--accent-color)",
+                color: "var(--accent-color)",
+                height: "40px",
+                px: 2,
+                "&:hover": {
+                  backgroundColor: "var(--accent-sec)",
+                  borderColor: "var(--accent-hover)"
+                }
+              }}
+            >
+              {waitlistSubmitting ? "Saving..." : "Join waitlist"}
+            </Button>
+          </Box>
+        )}
       </Box>
     </Box>
   );

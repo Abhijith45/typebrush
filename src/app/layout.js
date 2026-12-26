@@ -7,7 +7,7 @@ import MuiThemeProvider from "@/theme/muiThemeProvider";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import AuthProvider from "@/components/auth/AuthProvider";
-import { SITE_NAME, SITE_URL } from "@/lib/siteConfig";
+import { SITE_LOGO_ICONS, SITE_NAME, SITE_URL } from "@/lib/siteConfig";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -51,21 +51,28 @@ export const metadata = {
     url: SITE_URL,
     siteName: SITE_NAME,
     locale: "en_US",
-    type: "website"
+    type: "website",
+    images: [{ url: SITE_LOGO_ICONS[512], width: 512, height: 512, alt: "TypeBrush logo" }]
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Free Typing Test Online - Check Your WPM & Accuracy | TypeBrush",
     description: "Test and improve your typing speed for free. Timed tests, targeted drills, and personalized weak-key recommendations.",
-    site: "@typebrush"
+    site: "@typebrush",
+    images: [SITE_LOGO_ICONS[512]]
   },
   robots: {
     index: true,
     follow: true
   },
   icons: {
-    icon: "/icon.svg",
-    apple: "/icon.svg"
+    icon: [
+      { url: SITE_LOGO_ICONS[16], sizes: "16x16", type: "image/png" },
+      { url: SITE_LOGO_ICONS[32], sizes: "32x32", type: "image/png" },
+      { url: SITE_LOGO_ICONS[48], sizes: "48x48", type: "image/png" }
+    ],
+    shortcut: [{ url: SITE_LOGO_ICONS[32], sizes: "32x32", type: "image/png" }],
+    apple: [{ url: SITE_LOGO_ICONS[180], sizes: "180x180", type: "image/png" }]
   }
 };
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import Button from "@mui/material/Button";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
@@ -32,7 +33,6 @@ export default function AccountMenu() {
     isSyncing,
     lastSyncedAt,
     syncError,
-    signInWithGoogle,
     signOut,
     syncNow,
     deleteCloudData
@@ -47,10 +47,10 @@ export default function AccountMenu() {
   if (!user) {
     return (
       <Button
-        type="button"
+        component={Link}
+        href="/login"
         variant="outlined"
         size="small"
-        onClick={signInWithGoogle}
         sx={{
           textTransform: "none",
           fontWeight: 600,

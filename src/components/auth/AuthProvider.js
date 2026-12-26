@@ -1,7 +1,12 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { getSupabaseClient, isSupabaseConfigured } from "@/lib/sync/supabaseClient";
+import {
+  getSupabaseClient,
+  isGoogleAuthEnabled,
+  isSupabaseConfigured
+} from "@/lib/sync/supabaseClient";
+import { mapAuthError } from "@/lib/sync/authValidation";
 import {
   deleteAllCloudData,
   getLastSyncedAt,
@@ -18,11 +23,15 @@ import {
 const AuthContext = createContext({
   user: null,
   isConfigured: false,
+  googleAuthEnabled: false,
   isLoading: false,
   isSyncing: false,
   lastSyncedAt: null,
   syncError: null,
-  signInWithGoogle: async () => {},
+  signInWithGoogle: async () => ({ ok: false, error: null }),
+  signInWithEmail: async () => ({ ok: false, error: null }),
+  signUpWithEmail: async () => ({ ok: false, error: null, needsEmailConfirmation: false }),
+  resetPassword: async () => ({ ok: false, error: null }),
   signOut: async () => {},
   syncNow: async () => {},
   deleteCloudData: async () => {}
@@ -34,6 +43,7 @@ export function useAuth() {
 
 export default function AuthProvider({ children }) {
   const configured = isSupabaseConfigured();
+  const googleAuthEnabled = isGoogleAuthEnabled();
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(configured);
   const [isSyncing, setIsSyncing] = useState(false);
@@ -110,18 +120,69 @@ export default function AuthProvider({ children }) {
 
   const signInWithGoogle = useCallback(async () => {
     const client = getSupabaseClient();
-    if (!client) return;
+    if (!client) return { ok: false, error: "Cloud sync is not configured." };
     trackAuthSignInStart();
     setSyncError(null);
     const redirectTo =
-      typeof window !== "undefined" ? `${window.location.origin}${window.location.pathname}` : undefined;
+      typeof window !== "undefined" ? `${window.location.origin}/` : undefined;
     const { error } = await client.auth.signInWithOAuth({
       provider: "google",
       options: { redirectTo }
     });
     if (error) {
-      setSyncError("Could not start Google sign-in. Please try again.");
+      const msg = mapAuthError(error);
+      setSyncError(msg);
+      return { ok: false, error: msg };
     }
+    return { ok: true, error: null };
+  }, []);
+
+  const signInWithEmail = useCallback(async (email, password) => {
+    const client = getSupabaseClient();
+    if (!client) return { ok: false, error: "Cloud sync is not configured." };
+    trackAuthSignInStart();
+    setSyncError(null);
+    const { error } = await client.auth.signInWithPassword({
+      email: email.trim(),
+      password
+    });
+    if (error) {
+      const msg = mapAuthError(error);
+      return { ok: false, error: msg };
+    }
+    return { ok: true, error: null };
+  }, []);
+
+  const signUpWithEmail = useCallback(async (email, password) => {
+    const client = getSupabaseClient();
+    if (!client) return { ok: false, error: "Cloud sync is not configured.", needsEmailConfirmation: false };
+    trackAuthSignInStart();
+    setSyncError(null);
+    const emailRedirectTo =
+      typeof window !== "undefined" ? `${window.location.origin}/login` : undefined;
+    const { data, error } = await client.auth.signUp({
+      email: email.trim(),
+      password,
+      options: { emailRedirectTo }
+    });
+    if (error) {
+      const msg = mapAuthError(error);
+      return { ok: false, error: msg, needsEmailConfirmation: false };
+    }
+    const needsEmailConfirmation = Boolean(data?.user && !data?.session);
+    return { ok: true, error: null, needsEmailConfirmation };
+  }, []);
+
+  const resetPassword = useCallback(async (email) => {
+    const client = getSupabaseClient();
+    if (!client) return { ok: false, error: "Cloud sync is not configured." };
+    const redirectTo =
+      typeof window !== "undefined" ? `${window.location.origin}/login` : undefined;
+    const { error } = await client.auth.resetPasswordForEmail(email.trim(), { redirectTo });
+    if (error) {
+      return { ok: false, error: mapAuthError(error) };
+    }
+    return { ok: true, error: null };
   }, []);
 
   const signOut = useCallback(async () => {
@@ -160,11 +221,15 @@ export default function AuthProvider({ children }) {
       value={{
         user,
         isConfigured: configured,
+        googleAuthEnabled,
         isLoading,
         isSyncing,
         lastSyncedAt,
         syncError,
         signInWithGoogle,
+        signInWithEmail,
+        signUpWithEmail,
+        resetPassword,
         signOut,
         syncNow,
         deleteCloudData

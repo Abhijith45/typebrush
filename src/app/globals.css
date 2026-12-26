@@ -590,28 +590,32 @@ p {
 
 .char.active-char {
   color: var(--text-color);
-  opacity: 0.95;
-  border-bottom: 2px solid var(--accent-color);
+  opacity: 0.55;
+  border-bottom: none;
 }
 
 .caret {
   position: absolute;
-  width: 2px;
-  height: 1.25em;
+  width: 2.5px;
+  height: 1.3em;
+  left: -1px;
+  top: 0.08em;
+  border-radius: 2px;
   background-color: var(--accent-color);
-  left: 0;
-  top: 15%;
-  animation: blink 1s infinite;
+  box-shadow: 0 0 8px rgba(217, 120, 85, 0.45);
+  pointer-events: none;
+  animation: blink 1s step-end infinite;
 }
 
 @keyframes blink {
-
   0%,
+  49%,
   100% {
     opacity: 1;
   }
 
-  50% {
+  50%,
+  99% {
     opacity: 0;
   }
 }
